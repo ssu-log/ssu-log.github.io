@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Sun · sunnie side up</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#40211e;background:#fff1d9;font:16px Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;--pad:6vw}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #934322;outline-offset:5px}
+header,nav,.brand,.contact{display:flex;align-items:center}
+header{height:72px;justify-content:space-between;padding:0 var(--pad)}
+.brand{font-weight:bold;font-size:22px;letter-spacing:-.055em;gap:11px}
+.brand:before{content:"";width:30px;height:16px;border-radius:32px 32px 0 0;background:#ffb600;box-shadow:0 4px #fff1d9,0 6px #82bdb8}
+nav{gap:28px;font-size:15px}
+a:hover,nav [aria-current]{color:#a23522}
+nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
+main{margin:auto;width:min(88%,1190px);min-height:calc(100svh - 72px);padding:5svh 0 10svh;display:grid;grid-template-columns:1.1fr 1fr;gap:8%;align-items:center}
+h1{margin:0 0 32px;font:normal clamp(76px,9vw,140px)/.96 "Times New Roman",serif;letter-spacing:-.075em}
+h1 i{font-weight:400}
+p{margin:0 0 12px;font-size:clamp(16px,1.25vw,20px);line-height:1.8;word-break:keep-all}
+address{margin-top:38px;font-style:normal;border-bottom:1px solid #40211e45}
+.contact{padding:20px 0;border-top:1px solid #40211e45;gap:16px}
+.contact strong{flex:1;font-size:19px}
+.contact span{font-size:15px}
+.contact svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+.bay{display:block;width:100%;max-height:70svh}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ header{view-transition-name:site-nav}
+ .contact svg{transition:transform .22s}
+ .contact:hover svg{transform:translate(2px,-2px)}
+}
+@media(max-width:840px){
+ header{height:61px;padding:0 5.5vw}.brand{font-size:17px;gap:8px}.brand:before{width:20px;height:11px}
+ nav{font-size:14px;gap:15px}nav a:last-of-type{display:none}
+ main{width:89%;min-height:auto;display:block;position:relative;padding:7svh 0 36px}
+ .bay{position:absolute;top:5svh;right:0;width:24%;max-height:135px}
+ h1{font-size:min(15vw,95px);margin:0 0 max(46px,9vw)}
+ p{font-size:16px;line-height:1.75}address{margin-top:28px}
+ .contact{gap:8px}.contact strong{font-size:17px}.contact span{font-size:14px}
+}
+@media(max-width:380px){.brand{font-size:15px}nav{gap:10px;font-size:13px}.contact span{font-size:13px}}
+@media(max-width:340px){.brand:before{display:none}.contact{flex-wrap:wrap}.contact span{order:3;width:100%}}
+
+header #language{display:inline-flex;align-items:center;justify-content:center;position:relative;min-width:40px;height:32px;box-sizing:border-box;border:1px solid #40211e55;border-radius:18px;background:transparent;color:inherit;font:600 12px Arial,sans-serif;padding:0 9px;letter-spacing:-.03em;cursor:pointer;white-space:nowrap}
+header #language:after{content:'';position:absolute;inset:-6px 0}
+header #language:hover{background:#40211e;color:#fff1d9}
+@media(max-width:540px){
+ header{padding-inline:4vw}
+ header nav,header .links{gap:11px;font-size:13px}
+ header .brand,header .label{font-size:16px;white-space:nowrap}
+ header #language{padding:0 7px;font-size:11px;min-width:35px}
+ header .links{gap:8px}
+ header #find svg{width:17px}
+}
+@media(max-width:385px){
+ header .mark,header .brand:before{display:none}
+ header nav,header .links{gap:9px;font-size:12px}
+ header .brand,header .label{font-size:15px}
+}
+@media(max-width:365px){header #find{display:none}}
+@media(max-width:335px){header nav,header .links{gap:7px}header .brand,header .label{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./">sunnie side up</a>
+<nav aria-label="주 메뉴"><a href="./#projects">Projects</a><a href="./#archive">Articles</a><a href="about.html" aria-current="page">About</a><a href="https://github.com/sun912" target="_blank" rel="noopener">GitHub</a><button type="button" id="language" aria-label="Switch to English">EN</button></nav>
+</header>
+<main>
+<section>
+<h1 lang="en">About <i>Sun</i></h1>
+<p>안녕하세요. 소프트웨어 엔지니어 Sun입니다.</p>
+<p>AI로 무엇을 할 수 있을지 직접 실험하고, 그 과정에서 배운 점을 돌아보며 기록합니다.</p>
+<address>
+<a class="contact" href="https://www.linkedin.com/in/sun912/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>linkedin.com/in/sun912</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</address>
+</section>
+<svg class="bay" viewBox="0 0 440 506" aria-hidden="true">
+<clipPath id="window"><path d="M0 506V220a220 220 0 0 1 440 0v286Z"/></clipPath>
+<g clip-path="url(#window)"><path fill="#ffdcaa" d="M0 0h440v506H0z"/><circle fill="#ffb600" cx="220" cy="240" r="126"/><path fill="#82bdb8" d="M0 288h440v218H0z"/>
+<g fill="#ffdb72"><ellipse cx="220" cy="303" rx="117" ry="10"/><ellipse cx="224" cy="335" rx="92" ry="8"/><ellipse cx="214" cy="365" rx="63" ry="7"/><ellipse cx="226" cy="391" rx="40" ry="5"/></g></g>
+</svg>
+</main>
+<script src="language.js"></script></body></html>
