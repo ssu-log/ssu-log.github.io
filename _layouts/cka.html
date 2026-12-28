@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.title }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="/assets/cka/series.css">
+</head>
+<body class="cka-page">
+  <header><a class="brand" href="/">sunnie side up</a><a href="/#archive">글 목록</a></header>
+  <main>
+    {% if page.episode %}
+    <article>
+      <div class="byline"><a href="/cka/">CKA 실습 노트</a> · {{ page.episode }}편 <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></div>
+      <h1>{{ page.title | escape }}</h1>
+      <div class="cka-body">{{ content }}</div>
+    </article>
+    <footer><a href="/cka/">CKA 실습 노트 전체 보기</a><a href="#">맨 위로</a></footer>
+    {% else %}
+    <h1>{{ page.title }}</h1>
+    {{ content }}
+    {% endif %}
+  </main>
+</body>
+</html>
