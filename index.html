@@ -152,6 +152,12 @@ body{--bg:var(--sand);--ink:#20393b;--bright:#e57950;--hit:#ac4527}
 .archivehead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:24px;border-bottom:1px solid currentColor}
 .archivehead h2{font:400 clamp(62px,8.7vw,148px)/1 'Times New Roman',serif;letter-spacing:-.069em}
 .archivehead h2 i{font:italic .31em Georgia,serif;vertical-align:super;color:var(--hit);letter-spacing:-.04em;margin-left:18px}
+#archiveRows>p{margin:24px 0;color:var(--tone);font-size:15px;line-height:1.65;word-break:keep-all}
+.archive-actions{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.5vw,36px);white-space:nowrap}
+.private-posts{display:inline-flex;align-items:center;min-height:40px;gap:6px;text-decoration:underline;text-underline-offset:4px}
+.private-posts:hover,.private-posts:focus-visible{color:var(--hit)}
+.archive-actions .private-posts{font-size:15px;font-weight:600}
+@media(max-width:520px){.archivehead{flex-wrap:wrap;gap:4px 12px}.archive-actions{gap:18px}}
 .archivehead button{font-size:15px;padding:12px 0 10px}
 .entry{display:grid;width:100%;grid-template-columns:16% minmax(0,1fr) 23%;align-items:center;gap:16px;text-align:left;padding:32px 0;border-bottom:1px solid #243b3b40;overflow-wrap:anywhere}
 .entry time,.entry small{font:14px/1.4 'Courier New',monospace;color:#536460;letter-spacing:0}
@@ -284,7 +290,7 @@ header #language:hover{background:#40211e;color:#fff1d9}
 }
 @media(max-width:365px){header #find{display:none}}
 @media(max-width:335px){header nav,header .links{gap:7px}header .brand,header .label{font-size:14px}}
-#translationStatus{position:fixed;z-index:25;bottom:max(16px,env(safe-area-inset-bottom));right:4vw;max-width:90vw;background:#fffaf2;color:#40211e;box-shadow:0 3px 20px #193a4026;border-radius:16px;font:14px/1.45 Arial,sans-serif;padding:10px 16px}
+#translationStatus{position:fixed;z-index:25;bottom:max(100px,env(safe-area-inset-bottom));right:4vw;max-width:90vw;background:#fffaf2;color:#40211e;box-shadow:0 3px 20px #193a4026;border-radius:16px;font:14px/1.45 Arial,sans-serif;padding:10px 16px}
 #translationStatus button{text-decoration:underline;font-weight:bold;padding:5px}
 .story{word-break:keep-all;overflow-wrap:anywhere}
 .story>div>h2{margin-top:2.5em}
@@ -305,10 +311,10 @@ header #language:hover{background:#40211e;color:#fff1d9}
 </g></svg></div></div></div>
 <div class="catalog"><p role="status" id="info"></p><div class="list" id="projects"></div><p id="nothing" hidden></p>
 <section id="archive" tabindex="-1" aria-labelledby="archiveTitle">
- <div class="archivehead"><h2 id="archiveTitle">Articles<i id="count"></i></h2><button id="order">최신순</button></div>
+ <div class="archivehead"><h2 id="archiveTitle">Articles<i id="count"></i></h2><div class="archive-actions"><a class="private-posts" href="https://github.com/login?return_to=%2Fssu-log%2Fblog-private" rel="noreferrer nofollow">비공개 글</a><button id="order">최신순</button></div></div>
  <div id="archiveRows"></div>
 
-</section><footer><button id="top">© sunnie side up</button><div><a href="https://github.com/sun912">GitHub</a></div></footer></div></main>
+</section><footer><button id="top">© sunnie side up</button><div><a class="private-posts" href="https://github.com/login?return_to=%2Fssu-log%2Fblog-private" rel="noreferrer nofollow">비공개 글</a><a href="https://github.com/sun912">GitHub</a></div></footer></div></main>
 <dialog id="directory" aria-label="프로젝트 목록"><div class="dialogtop"><span>프로젝트 목록</span><button id="exit">닫기 ✕</button></div>
 <div class="indexTop"><strong>Projects</strong><div class="links"><button id="sort">최신순</button></div></div>
 <input id="query" type="search" placeholder="아이템 이름, 기술, 본문 검색" aria-label="프로젝트 검색"><div id="results"></div></dialog><dialog id="detail"><div class="dialogtop"><span></span><button>닫기 ✕</button></div><article></article><div id="postActions" hidden></div></dialog>
@@ -613,7 +619,7 @@ function showArchive(){
   row.onclick=()=>readProject(item,true,title)
   reveal?.observe(row)
  }
- if(!items.length)element(archiveRows,'p',tr('아직 등록한 글이 없습니다.'))
+ if(!items.length)element(archiveRows,'p',tr('아직 공개된 글이 없습니다. 비공개 글을 보려면 열람 권한이 있는 GitHub 계정으로 로그인하세요.'))
 }
 $('#order').onclick=()=>{old=!old;$('#sort').textContent=old?tr('오래된순'):tr('최신순');render()}
 

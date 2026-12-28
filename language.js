@@ -1,4 +1,5 @@
 const translations={
+ "비공개 글": "Private posts",
  "프로젝트 보기": "View projects",
  "검색": "Search",
  "프로젝트 검색": "Search projects",
@@ -25,7 +26,7 @@ const translations={
  "글 목록으로": "Back to articles",
  "아직 등록한 아이템이 없습니다.": "No projects yet.",
  "검색 결과가 없습니다.": "No matching projects.",
- "아직 등록한 글이 없습니다.": "No articles yet.",
+ "아직 공개된 글이 없습니다. 비공개 글을 보려면 열람 권한이 있는 GitHub 계정으로 로그인하세요.": "No public articles yet. Sign in to GitHub with an authorized account to read private posts.",
  "편집": "Edit",
  "아이템 수정": "Edit project",
  "수정": "Edit",
@@ -58,7 +59,7 @@ for(const link of document.querySelectorAll('header nav a,header nav button,.ind
 }
 const archiveName=document.querySelector('#archiveTitle')
 if(archiveName)bindings.push(()=>archiveName.firstChild.nodeValue=language==='en'?'Articles':'글 목록')
-for(const node of document.querySelectorAll('header,header *,footer *,dialog,dialog *,#order,main section>p,.jump')){
+for(const node of document.querySelectorAll('header,header *,footer *,.archive-actions .private-posts,dialog,dialog *,#order,main section>p,.jump')){
  for(const attr of ['aria-label','placeholder']){
   const value=node.getAttribute(attr)
   if(Object.hasOwn(translations,value))bindings.push(()=>node.setAttribute(attr,tr(value)))
