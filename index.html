@@ -4,7 +4,6 @@ layout: null
 <!doctype html><html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>sunnie side up</title>
-<link rel="stylesheet" href="/assets/cka/series.css">
 <style>
 *{box-sizing:border-box}body{--bg:#f8f7f3;--ink:#20201f;--tone:#686762;--line:#d8d6cf;--hit:#bf401e;--bright:#ff5925;background:var(--bg);color:var(--ink);font:16px Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;letter-spacing:-.035em}button,input,a{font:inherit;color:inherit;border:none;background:none;padding:0;letter-spacing:inherit;text-decoration:none}button,a{cursor:pointer}button:hover,a:hover{color:var(--hit)}h1,h2,p{margin:0}main,header{width:min(1120px,89%);margin:auto}header,nav,.bar,.label,.links,.row,footer{display:flex;align-items:center}header,.bar,footer,.row{justify-content:space-between}
 header{height:80px;border-bottom:1px solid var(--ink)}.label{gap:11px;font-size:22px;letter-spacing:-1.2px;font-weight:bold}.mark{width:32px;height:17px;border-radius:36px 36px 0 0;background:var(--bright);position:relative}.mark:after{left:0;content:'';width:100%;height:2px;position:absolute;top:20px;background:var(--ink)}.links{gap:28px;font-size:15px}.links button{display:flex}.links svg{width:21px;height:21px}
@@ -307,9 +306,6 @@ header #language:hover{background:#40211e;color:#fff1d9}
 <div class="catalog"><p role="status" id="info"></p><div class="list" id="projects"></div><p id="nothing" hidden></p>
 <section id="archive" tabindex="-1" aria-labelledby="archiveTitle">
  <div class="archivehead"><h2 id="archiveTitle">Articles<i id="count"></i></h2><button id="order">최신순</button></div>
- {% if site.categories.cka.size > 0 %}
- <a href="/cka/" class="cka-link" translate="no">CKA 실습 노트 <span>({{ site.categories.cka.size }})</span></a>
- {% endif %}
  <div id="archiveRows"></div>
 
 </section><footer><button id="top">© sunnie side up</button><div><a href="https://github.com/sun912">GitHub</a></div></footer></div></main>
@@ -318,7 +314,7 @@ header #language:hover{background:#40211e;color:#fff1d9}
 <input id="query" type="search" placeholder="아이템 이름, 기술, 본문 검색" aria-label="프로젝트 검색"><div id="results"></div></dialog><dialog id="detail"><div class="dialogtop"><span></span><button>닫기 ✕</button></div><article></article><div id="postActions" hidden></div></dialog>
 
 <div id="posts" hidden>{% for post in site.posts %}
-<section data-date="{{ post.date | date: '%Y.%m.%d' }}" data-tags="{{ post.topics | escape }}" data-slug="{{ post.slug | escape }}"{% if post.categories contains "cka" %} data-episode="{{ post.episode }}" data-url="{{ post.url | relative_url }}"{% endif %}>
+<section data-date="{{ post.date | date: '%Y.%m.%d' }}" data-tags="{{ post.topics | escape }}" data-slug="{{ post.slug | escape }}">
 <h1>{{ post.title | escape }}</h1>
 {{ post.content }}
 </section>
@@ -459,11 +455,6 @@ function render(){
   const copy=element(spread,'div',null,'copy')
   const meta=element(copy,'div',null,'meta')
   element(meta,'time',d.date)
-  if(d.episode){
-   const series=element(meta,'a',(language==='en'?'CKA Lab Notes':'CKA 실습 노트')+' · '+d.episode)
-   series.href='/cka/'
-   series.style.textDecoration='underline'
-  }
   element(copy,'h2',heading)
   element(copy,'p',post.querySelector('p')?.textContent.slice(0,130))
   element(copy,'div',d.tags,'topics')
@@ -478,16 +469,11 @@ function render(){
   story.id='entry-'+items.length;read.setAttribute('aria-controls',story.id)
   element(story,'h2',heading,'story-title')
   const content=element(story,'div')
-  if(d.episode)content.className='cka-body'
   content.innerHTML=post.innerHTML
   content.querySelector('h1')?.remove()
   const item={heading,panel,post,story,read,spread,visual}
   visual.onclick=()=>enlarge(item)
   items.push(item)
-  if(d.episode){
-   const link=element(story,'a',language==='en'?'Article permalink':'이 글의 고유 주소','cka-link')
-   link.href=d.url
-  }
   const fold=element(story,'button',tr('본문 접기'),'fold')
   read.onclick=()=>readProject(item,story.hidden)
   fold.onclick=()=>readProject(item,false)
@@ -504,7 +490,7 @@ function results(){
  root.replaceChildren()
  for(const i of items){
   const d=i.post.dataset
-  if(!(i.post.textContent+' '+i.story.querySelector('div').textContent+' '+d.tags+(d.episode?' CKA 실습 노트 CKA Lab Notes':'')).toLowerCase().includes(q.value.trim().toLowerCase()))continue
+  if(!(i.post.textContent+' '+i.story.querySelector('div').textContent+' '+d.tags).toLowerCase().includes(q.value.trim().toLowerCase()))continue
   const b=element(root,'button',i.heading)
   element(b,'small',d.date+'   '+d.tags)
   b.onclick=()=>{directory.close();i.read.focus({preventScroll:true});go(i.panel)}
