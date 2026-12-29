@@ -1,3 +1,8 @@
 title: sunnie side up
 timezone: Asia/Seoul
 exclude: [README.md]
+
+collections:
+  translations:
+    output: true
+    permalink: /en/:path/

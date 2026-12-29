@@ -3,14 +3,4 @@ layout: cka
 title: CKA 실습 노트
 description: Kubernetes 실습에서 만난 장애를 한 편에 하나씩 다룹니다. 증상을 재현하고 명령어 출력에서 근거를 찾아 복구를 검증합니다.
 ---
-<p>{{ page.description }}</p>
-{% assign episodes = site.categories.cka | sort: "episode" %}
-<ol class="episodes">
-  {% for post in episodes %}
-  <li><a href="{{ post.url | relative_url }}">
-    <div class="byline">{{ post.episode }}편 <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
-    <h2>{{ post.title | escape }}</h2>
-    <p>{{ post.description | escape }}</p>
-  </a></li>
-  {% endfor %}
-</ol>
+{% include cka-episodes.html %}

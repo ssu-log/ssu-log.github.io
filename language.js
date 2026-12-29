@@ -1,4 +1,5 @@
 const translations={
+ "CKA 실습 노트": "CKA Lab Notes",
  "비공개 글": "Private posts",
  "프로젝트 보기": "View projects",
  "검색": "Search",
@@ -38,8 +39,6 @@ const translations={
  "저장한 글을 불러올 수 없습니다. 새로고침해 주세요.": "Could not load saved articles. Refresh to try again.",
  "첫 문단에는 무엇을 만들었는지 소개해 주세요.\n\n소제목은 ## 으로, 코드 블록은 위아래에 ``` 을 넣어 표시할 수 있습니다.": "Describe what you built in the first paragraph.\n\nUse ## for headings and wrap code blocks in triple backticks.",
  "주 메뉴": "Main navigation",
- "안녕하세요. 소프트웨어 엔지니어 Sun입니다.": "Hi, I’m Sun, a software engineer.",
- "AI로 무엇을 할 수 있을지 직접 실험하고, 그 과정에서 배운 점을 돌아보며 기록합니다.": "I experiment with what I can do with AI and write about what I learn along the way.",
  "만든 이유": "Why I built it",
  "구현 과정": "How it works",
  "배운 점": "What I learned"
@@ -48,18 +47,28 @@ const langKey='sunnie.language'
 function preference(){
  try{return localStorage.getItem(langKey)==='en'?'en':'ko'}catch{return 'ko'}
 }
-let language=preference()
+function remember(next){
+ try{localStorage.setItem(langKey,next)}catch{}
+}
+const pageLanguage=document.documentElement.lang
+let savedLanguage=preference()
+let language=pageLanguage==='en'?'en':savedLanguage
+const localPath=path=>language==='en'?'/en'+path:path
 const tr=key=>language==='en'?(translations[key]??key):key
 const languageButton=document.querySelector('#language')
 const bindings=[]
-const menuLabels={Projects:'프로젝트',Articles:'글 목록',About:'소개'}
-for(const link of document.querySelectorAll('header nav a,header nav button,.indexTop strong')){
+for(const link of document.querySelectorAll('a[data-local]')){
+ const href=link.getAttribute('href').replace(/^\/en\//,'/')
+ bindings.push(()=>link.setAttribute('href',localPath(href)))
+}
+const menuLabels={Projects:'프로젝트',Articles:'글 목록',About:'소개','CKA Lab Notes':'CKA 실습 노트'}
+for(const link of document.querySelectorAll('header nav a,header nav button,.indexTop strong,#archive .cka-link b')){
  const name=link.textContent
  if(menuLabels[name])bindings.push(()=>link.textContent=language==='en'?name:menuLabels[name])
 }
 const archiveName=document.querySelector('#archiveTitle')
 if(archiveName)bindings.push(()=>archiveName.firstChild.nodeValue=language==='en'?'Articles':'글 목록')
-for(const node of document.querySelectorAll('header,header *,footer *,.archive-actions .private-posts,dialog,dialog *,#order,main section>p,.jump')){
+for(const node of document.querySelectorAll('header,header *,footer *,#archive .cka-link b,.archive-actions .private-posts,dialog,dialog *,#order,.jump')){
  for(const attr of ['aria-label','placeholder']){
   const value=node.getAttribute(attr)
   if(Object.hasOwn(translations,value))bindings.push(()=>node.setAttribute(attr,tr(value)))
@@ -69,9 +78,13 @@ for(const node of document.querySelectorAll('header,header *,footer *,.archive-a
   bindings.push(()=>node.textContent=tr(value))
  }
 }
+// Home and About switch in place so an open article keeps its position.
+const basePath=location.pathname.replace(/^\/en\//,'/')
 function useLanguage(next){
  language=next
  document.documentElement.lang=next
+ const path=localPath(basePath)
+ if(location.pathname!==path)history.replaceState(history.state,'',path+location.search+location.hash)
  const english=next==='en'
  languageButton.lang=english?'ko':'en'
  languageButton.textContent=english?'한국어':'EN'
@@ -80,10 +93,24 @@ function useLanguage(next){
  for(const bind of bindings)bind()
  document.dispatchEvent(new Event('languagechange-blog'))
 }
-languageButton.onclick=()=>{
- const next=language==='en'?'ko':'en'
- try{localStorage.setItem(langKey,next)}catch{}
- useLanguage(next)
+if(languageButton?.tagName==='A'){
+ // CKA pages have independent, fully rendered permalinks.
+ languageButton.addEventListener('click',()=>remember(languageButton.lang))
+ if(pageLanguage==='ko'&&language==='en'){
+  location.replace(languageButton.pathname+location.search+location.hash)
+ }
+}else if(languageButton){
+ languageButton.onclick=()=>{
+  const next=language==='en'?'ko':'en'
+  remember(next)
+  savedLanguage=preference()
+  useLanguage(next)
+ }
+ addEventListener('pageshow',e=>{
+  if(e.persisted&&preference()!==savedLanguage){
+   savedLanguage=preference()
+   useLanguage(savedLanguage)
+  }
+ })
+ useLanguage(language)
 }
-addEventListener('pageshow',e=>{if(e.persisted&&preference()!==language)useLanguage(preference())})
-useLanguage(language)

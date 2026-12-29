@@ -25,5 +25,16 @@
 .cka-body th,.cka-body td{padding:.55rem .3rem;border-bottom:1px solid currentColor}
 @media(max-width:560px){.cka-page{font-size:1.05rem}.cka-body pre{font-size:.85rem;padding:.9rem}.cka-body table{font-size:.88rem}.cka-body th,.cka-body td{padding:.4rem .12rem}.cka-page .brand{font-size:1.35rem}}
 .cka-link{display:table;margin:1.5rem 0;font:600 1rem/1.55 Arial,sans-serif;text-decoration:underline;text-underline-offset:.3em}
-.cka-link span{font-weight:400}
+.cka-link span{font-weight:400;margin-left:.25em}
 .panel .cka-link:hover,.panel .meta a:hover,.panel .cka-body a:hover{color:var(--accent)}
+.cka-page nav{display:flex;align-items:center;gap:1.2rem}
+.cka-page #language{font:bold .8rem Arial,sans-serif;border:1px solid #40211e55;border-radius:2rem;padding:.5rem .7rem;white-space:nowrap}
+.cka-page #language:hover{background:#40211e;color:#fff1d9;text-decoration:none}
+.cka-page:lang(en){letter-spacing:0}
+.cka-page:lang(en) h1,.cka-page:lang(en) h2{letter-spacing:-.035em;text-wrap:balance}
+@media(max-width:480px){
+ .cka-page header{padding-inline:4vw;gap:.5rem;font-size:.9rem}
+ .cka-page nav{gap:.7rem}
+ .cka-page .brand{font-size:1.18rem}
+ .cka-page time{display:block;float:none}
+}

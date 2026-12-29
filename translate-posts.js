@@ -27,7 +27,7 @@ const postEnglish=(()=>{
  function localModel(text){
   return new Promise((resolve,reject)=>{
    if(!worker){
-    worker=new Worker('translator-worker.js',{type:'module'})
+    worker=new Worker('/translator-worker.js',{type:'module'})
     worker.onmessage=({data})=>{
      if(data.progress){
       if(pending&&language==='en')status(data.progress.startsWith('ready')?'Translating on this device…':'Loading Korean → English model…')
@@ -121,6 +121,7 @@ const postEnglish=(()=>{
   if(language!=='en')return
   const body=[]
   for(const item of items){
+   if(item.source.lang==='en')continue
    const {story,spread,visual}=item
    const title=story.querySelector('.story-title').firstChild
    if(title&&korean.test(title.data))queue.push({node:title,run:generation,apply:value=>{

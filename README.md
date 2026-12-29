@@ -1,6 +1,6 @@
 # sunnie side up
 
-GitHub Pages와 Jekyll로 운영하는 개인 프로젝트 블로그입니다. 저장소 루트에 index.html, about.html, language.js, translate-posts.js, translator-worker.js, _config.yml, _posts 폴더를 두고 Settings → Pages에서 Deploy from a branch, main, /(root)를 선택하세요.
+GitHub Pages와 Jekyll로 운영하는 개인 프로젝트 블로그입니다. GitHub Pages는 `main` 브랜치의 루트에서 빌드합니다. 한국어 홈과 소개는 `index.html`, `about.html`에서, 영문판은 `en/`에서 시작합니다. 양쪽 모두 `_layouts/home.html`과 `_layouts/about.html`을 사용합니다.
 
 ## 아이템 하나당 글 하나
 
@@ -25,11 +25,28 @@ topics: "Python · FastAPI"
 
 ## 표지 일러스트
 
-Apricot Bay 시안의 태양과 수면 반사광은 index.html에 SVG로 포함되어 있습니다. 첫 화면은 정지 상태로 시작하고 스크롤 위치에 맞춰 일출이 진행됩니다.
+Apricot Bay 시안의 태양과 수면 반사광은 `_layouts/home.html`에 SVG로 포함되어 있습니다. 첫 화면은 정지 상태로 시작하고 스크롤 위치에 맞춰 일출이 진행됩니다.
 
-## 영어 모드
+## 영문판
 
-한국어 글을 영어 모드에서 열면 브라우저가 원문을 보존한 채 화면에 표시하는 글만 번역합니다. 지원되는 브라우저의 Translator API 또는 기기에서 실행하는 Xenova/opus-mt-ko-en 모델을 사용합니다. 후자는 처음에 jsDelivr와 Hugging Face에서 런타임과 모델을 내려받습니다. 글 자체를 번역 서버에 전송하지 않습니다. 번역에 실패하면 원문이 남고 Retry 버튼이 나타납니다. 코드 블록과 인라인 코드, URL은 번역하지 않습니다. 번역을 제외할 HTML에는 translate="no"를 지정하세요.
+[영문 홈](https://ssu-log.github.io/en/)과 [영문 CKA 목차](https://ssu-log.github.io/en/cka/)는 주소로 바로 열 수 있습니다. `language.js`가 언어 선택을 기억합니다. 홈에서는 열어 둔 글을 유지한 채 언어를 바꾸고, CKA 목차와 개별 글에서는 같은 글의 다른 언어 페이지로 이동합니다.
+
+기존에는 메뉴를 바꾼 뒤에도 기기에서 번역이 끝날 때까지 홈에 한국어가 남았고, CKA 목차와 고유 주소에는 언어 선택이 없었습니다. 이제 Jekyll이 `_translations`의 Markdown으로 영문 페이지를 만들고 홈의 검색, 제목, 요약과 본문도 이 번역을 사용합니다. 번역본이 있는 글은 모델을 실행하지 않습니다. 번역본이 없는 글은 홈에서만 기존 기기 내 자동 번역을 시도합니다. 브라우저나 모델 다운로드 상태에 따라 원문이 보일 수 있습니다.
+
+### 글을 추가하거나 수정할 때
+
+1. 한국어 글의 `permalink`에 맞춰 영어 Markdown도 함께 작성합니다. 예를 들어 `/cka/01-service-port/`의 번역은 [`_translations/cka/01-service-port.md`](_translations/cka/01-service-port.md)입니다. Jekyll이 `/en/cka/01-service-port/`를 생성합니다. 영문 파일은 독립적으로 공개되므로 미공개 글의 번역을 넣지 마세요.
+2. CKA 번역의 머리말에 `layout: cka`, `lang: en`, 영문 `title`과 `description`을 넣습니다. 날짜와 회차는 한국어 글에서 가져옵니다. `_includes/cka-episodes.html`이 회차별로 번역을 연결합니다.
+3. 본문뿐 아니라 표, 그림 대체 텍스트, 설명용 주석도 번역합니다. 명령어와 실제 출력은 유지하고 다른 글을 참조하는 링크는 `/en/cka/…`로 맞춥니다. 그림과 실습 파일은 원문과 같은 `/assets/cka/…`를 사용합니다.
+
+### 확인 방법
+
+```sh
+jekyll build --safe
+python3 _scripts/check_english.py _site
+```
+
+검사는 빌드된 CKA 목차의 회차와 링크, 영문 본문의 한글 잔존 여부, 코드 블록 수와 명령어를 대조합니다. 번역의 의미와 화면 동작은 별도로 확인합니다. 이번 변경에서는 Chromium의 1440px, 375px, 320px 화면에서 두 글의 검색, 정렬, 본문, 고유 주소, 언어 전환을 확인했고, 브라우저 저장소를 차단한 상태에서도 영문 링크로 두 번째 글을 열 수 있었습니다.
 
 ## CKA 실습 노트
 

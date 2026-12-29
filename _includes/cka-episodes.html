@@ -1,0 +1,18 @@
+<p>{{ page.description | escape }}</p>
+{% assign episodes = site.categories.cka | sort: "episode" %}
+<ol class="episodes">
+  {% for post in episodes %}
+  {% assign entry = post %}
+  {% if page.lang == 'en' %}
+    {% assign english_url = post.url | prepend: '/en' %}
+    {% assign entry = site.translations | where: 'url', english_url | first %}
+  {% endif %}
+  {% if entry %}
+  <li><a href="{{ entry.url | relative_url }}">
+    <div class="byline">{% if page.lang == 'en' %}Part {{ post.episode }}{% else %}{{ post.episode }}편{% endif %} <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
+    <h2>{{ entry.title | escape }}</h2>
+    <p>{{ entry.description | escape }}</p>
+  </a></li>
+  {% endif %}
+  {% endfor %}
+</ol>
