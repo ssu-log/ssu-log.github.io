@@ -13,6 +13,7 @@ class Listing(HTMLParser):
         self.images = []
         self.links = []
         self.css = []
+        self.wordmarks = []
         self.feed((site / path / 'index.html').read_text(encoding='utf-8'))
         if '/design.css' not in self.css:
             sys.exit(f'{path} missing design.css')
@@ -20,7 +21,9 @@ class Listing(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'link':
-            self.css.append(a.get('href'))
+            self.css.append(a.get('href').partition('?')[0])
+        if tag == 'a' and a.get('class') == 'label':
+            self.wordmarks.append(a.get('href'))
         if tag == 'img' and 'lab-preview' in a.get('class', '').split():
             self.images.append(a['src'])
         if tag == 'a' and a.get('id') != 'language' and a.get('href', '').startswith(('/cka/', '/en/cka/')):
@@ -32,6 +35,9 @@ if not (site / 'design.css').is_file():
 for prefix in ('', 'en/'):
     listing = Listing(prefix + 'cka')
     home = Listing(prefix)
+    for page in [home, listing, *(Listing(url.strip('/')) for url in listing.links)]:
+        if page.wordmarks != ['/' + prefix]:
+            sys.exit(f'Check shared wordmark for /{prefix}')
     expected = ['/assets/cka/preview-' + Path(url).name + '.svg' for url in listing.links]
     if not expected or expected != listing.images or sorted(expected) != sorted(home.images):
         sys.exit(f'Check {prefix}cka previews. Expected {expected}, got {listing.images}, home {home.images}')
@@ -42,7 +48,7 @@ for prefix in ('', 'en/'):
     print(f'Checked {len(expected)} diagrams on /{prefix} and /{prefix}cka/')
 
 css = (site / 'design.css').read_text()
-if any(x not in css for x in ('var(--brand-size)', 'header .label', 'header .brand')):
+if any(x not in css for x in ('var(--brand-size)', 'header .label', 'header .label .mark')):
     sys.exit('Check the shared home and CKA wordmark')
 for name in ('01-service.svg', '02-selector.svg', '03-dns.html'):
     diagram = (site / 'assets/cka' / name).read_text()
