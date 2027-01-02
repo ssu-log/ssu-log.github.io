@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CKA 03 · Service DNS</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fffaee;--dim:#b5d5d1;--panel:#103136;--card:#1b4246;--yes:#9af2ce;--no:#ffb58d;--accent:var(--yes)}
+body{margin:0;background:var(--panel);color:var(--ink);font:16px/1.32 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:600px;margin:auto;padding:14px clamp(9px,3vw,20px) 12px}
+header,.strip,.node,.controls,.tabs{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{font-size:13px;color:var(--dim);margin-bottom:11px}
+header b{letter-spacing:.14em}
+button{cursor:pointer;touch-action:manipulation;border:1px solid #517477;border-radius:10px;background:#173c40;color:inherit;font:600 14px system-ui;padding:0 6px;min-height:42px;flex:1}
+button:focus-visible{outline:3px solid #ffc46a;outline-offset:2px}
+button[aria-pressed=true]{color:#103136;background:#ffebc7;border-color:#ffebc7}
+button[disabled]{opacity:.45;cursor:default}
+button:hover:enabled{border-color:#ffecce}
+code,.mono{font:14px/1.32 ui-monospace,Menlo,Consolas,monospace}
+.url{display:block;text-align:center;padding:11px 0;color:var(--accent);white-space:nowrap;font-size:clamp(12px,3.8vw,15px)}
+.node,.dns{background:var(--card);border-radius:10px;border:1px solid #537376;padding:9px 12px;position:relative}
+.node b{font-size:16px}.node span{font-size:14px;color:var(--dim)}
+.pipe{position:relative;width:2px;height:20px;background:var(--accent);margin:0 auto}
+.pipe:before{content:"";position:absolute;bottom:0;left:-4px;border:5px solid transparent;border-top:7px solid var(--accent);border-bottom:none}
+.pipe:after{content:"";width:6px;height:6px;position:absolute;top:0;left:-2px;border-radius:50%;background:var(--accent);animation:trace 1.5s infinite}
+@keyframes trace{to{transform:translateY(12px);opacity:.15}}
+@media(prefers-reduced-motion:reduce){.pipe:after{animation:none}}
+.dns{height:94px;display:grid;align-content:center;gap:7px;border-color:var(--accent)}
+.dns .strip{font-size:13px;color:var(--dim)}#rcode{color:var(--accent)}
+#query{font-size:clamp(13px,3.6vw,15px);min-height:2.64em;display:flex;align-items:center;word-break:normal;overflow-wrap:anywhere}
+#back{border:1px dashed #83aaa7;padding:7px 10px 10px;border-radius:12px}
+#back .strip{color:var(--dim);font-size:13px;margin:0 0 5px}
+#back .node{padding:6px 8px}.node code{color:var(--yes)}
+#back .pipe{height:15px}
+[data-state=miss]{--accent:var(--no)}
+[data-state=miss] #back{opacity:.72}
+[data-state=miss] #back .pipe,[data-state=miss] #back .pipe:before,[data-state=miss] #back .pipe:after{visibility:hidden}
+[data-state=miss] #via:before{border:none;background:var(--no);height:3px;width:14px;left:-6px}
+[data-state=miss] #via{height:15px;margin-bottom:5px}
+#outcome{color:var(--accent);text-align:center;font-weight:700;font-size:15px;margin:12px 0}
+.controls{gap:10px}.controls button{max-width:135px}.controls span{font-size:14px;color:var(--dim);text-align:center}
+@media(max-width:360px){.tabs button{padding:0 2px;font-size:13px}.tabs{gap:4px}.node b{font-size:14px}.node code{font-size:13px}.node,.dns{padding-inline:8px}#back{padding-inline:6px}#outcome{font-size:14px}.controls span{font-size:13px}}
+@media(min-height:620px){main{padding-block:28px}.dns{height:110px}.pipe{height:27px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>CKA / 03</b><span id="trace"></span></header>
+<div class="tabs" role="group"><button>IP 요청</button><button>이름 요청</button><button>복구 후</button></div>
+<div aria-live="polite" aria-atomic="true">
+<code class="url" id="url"></code>
+<div class="node"><b>Pod · client</b><span class="mono">d03-front</span></div>
+<div class="pipe"></div>
+<div class="dns"><div class="strip"><span id="lookup"></span><b class="mono" id="rcode"></b></div><code id="query"></code></div>
+<div class="pipe" id="via"></div>
+<div id="back">
+<div class="strip"><span class="mono">d03-back</span><span id="status"></span></div>
+<div class="node"><b>Service · api</b><code>10.96.112.70:80</code></div>
+<div class="pipe"></div>
+<div class="node"><b>Pod · api</b><code>10.244.0.8:8080</code></div>
+</div>
+<div id="outcome" class="mono"></div>
+</div>
+<div class="controls"><button id="prev"></button><span id="position"></span><button id="next"></button></div>
+<noscript>JavaScript is required for the DNS replay.</noscript>
+</main>
+<script>
+const en = new URLSearchParams(location.search).get('lang') === 'en';
+const tr = (ko, english) => en ? english : ko;
+const get = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll('.tabs button')];
+document.documentElement.lang = en ? 'en' : 'ko';
+get('trace').textContent = tr('실습 기록 · A 레코드','Lab trace · A records');
+document.querySelector('.tabs').setAttribute('aria-label', tr('요청 경로','Request path'));
+const labels = tr(['IP 요청','이름 요청','복구 후'],['By IP','By name','After fix']);
+const ip = '10.96.112.70';
+const paths = [
+  {host:ip, queries:[]},
+  {host:'api', queries:['api.d03-front.svc.cluster.local.','api.svc.cluster.local.','api.cluster.local.','api.']},
+  {host:'api.d03-back', queries:['api.d03-back.d03-front.svc.cluster.local.','api.d03-back.svc.cluster.local.']}
+];
+let mode=0, step=0;
+function display(m,i) {
+  mode=m; step=i;
+  const {host,queries}=paths[m];
+  const last = i+1 >= queries.length;
+  const success = m===0 || (m===2 && last);
+  const count = (i+1)+' / '+queries.length;
+  document.body.dataset.state=success?'ok':'miss';
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===m)));
+  get('url').textContent='GET http://'+host+'/health';
+  get('lookup').textContent=m ? 'DNS · '+count : 'DNS';
+  get('rcode').textContent=m ? (success?'NOERROR':'NXDOMAIN') : tr('조회 생략','Skipped');
+  const name = document.createElement('span');
+  if (queries[i]) {
+    for (const label of queries[i].match(/[^.]+[.]/g)) {
+      name.append(label, document.createElement('wbr'));
+    }
+  } else {
+    name.textContent=tr('IP 주소로 바로 연결','Connect directly to the IP');
+  }
+  get('query').replaceChildren(name);
+  get('status').textContent=success ? tr('✓ 연결 성공','✓ Connected') : last ? tr('× 도달하지 않음','× Not reached') : tr('아직 연결 전','Not connected yet');
+  get('outcome').textContent=success ? 'HTTP 200 · api-ok' : last ? "wget: bad address 'api'" : tr('다음 DNS 후보가 남아 있어요','Another DNS candidate remains');
+  get('position').textContent= m ? tr('조회 ','Query ')+count : tr('직접 연결','Direct');
+  get('prev').disabled=m===0;
+  get('prev').textContent=tr('이전','Back');
+  get('next').textContent=!last ? tr('다음 조회','Next query') : m===0 ? labels[1] : m===1 ? labels[2] : tr('처음부터','Restart');
+}
+buttons.forEach((b,j)=>{b.textContent=labels[j]; b.onclick=()=>display(j,0)});
+get('next').onclick=()=>step+1<paths[mode].queries.length ? display(mode,step+1) : display((mode+1)%paths.length,0);
+get('prev').onclick=()=>{
+  if(step>0) display(mode,step-1);
+  else if(mode>0) display(mode-1,Math.max(0,paths[mode-1].queries.length-1));
+};
+display(0,0);
+</script>
+</body>
+</html>
