@@ -2,47 +2,16 @@ const translations={
  "CKA 실습 노트": "CKA Lab Notes",
  "비공개 글": "Private posts",
  "초안함": "Drafts",
- "프로젝트 보기": "View projects",
- "검색": "Search",
- "프로젝트 검색": "Search projects",
- "프로젝트 목록": "Project list",
- "닫기 ✕": "Close ✕",
  "최신순": "Newest first",
  "오래된순": "Oldest first",
- "글쓰기": "Write",
- "아이템 이름, 기술, 본문 검색": "Search by project, technology or keyword",
- "새 아이템": "New project",
- "취소": "Cancel",
- "아이템 이름": "Project name",
- "사용 기술": "Technologies",
- "사용 기술 (쉼표로 구분)": "Technologies (comma-separated)",
- "작성 양식 추가": "Insert template",
- "미리보기": "Preview",
- "저장": "Save",
- "확대 닫기": "Close preview",
- "이전 그림": "Previous illustration",
- "다음 그림": "Next illustration",
- "닫기": "Close",
- "본문 읽기": "Read article",
  "본문 접기": "Close article",
- "글 목록으로": "Back to articles",
- "아직 등록한 아이템이 없습니다.": "No projects yet.",
- "검색 결과가 없습니다.": "No matching projects.",
- "아직 공개된 글이 없습니다. 비공개 글을 보려면 열람 권한이 있는 GitHub 계정으로 로그인하세요.": "No public articles yet. Sign in to GitHub with an authorized account to read private posts.",
- "편집": "Edit",
- "아이템 수정": "Edit project",
- "수정": "Edit",
- "삭제": "Delete",
- "이 글을 삭제할까요?": "Delete this article?",
- "저장하지 않고 나갈까요?": "Discard unsaved changes?",
- "저장하지 못했습니다. 연결과 글 길이를 확인한 뒤 다시 시도해 주세요.": "Could not save. Check your connection and article length, then try again.",
- "저장한 글을 불러오는 중입니다.": "Loading articles…",
- "저장한 글을 불러올 수 없습니다. 새로고침해 주세요.": "Could not load saved articles. Refresh to try again.",
- "첫 문단에는 무엇을 만들었는지 소개해 주세요.\n\n소제목은 ## 으로, 코드 블록은 위아래에 ``` 을 넣어 표시할 수 있습니다.": "Describe what you built in the first paragraph.\n\nUse ## for headings and wrap code blocks in triple backticks.",
- "주 메뉴": "Main navigation",
  "만든 이유": "Why I built it",
  "구현 과정": "How it works",
  "배운 점": "What I learned"
+}
+const footerLabels={
+ '전체 아티클':'All articles','CKA 실습 노트':'CKA Lab Notes','실습 다이어그램':'Lab diagrams',
+ '초안함':'Drafts','비공개 글':'Private posts'
 }
 const langKey='sunnie.language'
 function preference(){
@@ -62,22 +31,39 @@ for(const link of document.querySelectorAll('a[data-local]')){
  const href=link.getAttribute('href').replace(/^\/en\//,'/')
  bindings.push(()=>link.setAttribute('href',localPath(href)))
 }
-const menuLabels={Projects:'프로젝트',Articles:'글 목록',About:'소개','CKA Lab Notes':'CKA 실습 노트'}
-for(const link of document.querySelectorAll('header nav a,header nav button,.indexTop strong,#archive .cka-link b')){
- const name=link.textContent
- if(menuLabels[name])bindings.push(()=>link.textContent=language==='en'?name:menuLabels[name])
+for(const node of document.querySelectorAll('[data-ko][data-en]')){
+ bindings.push(()=>node.textContent=node.dataset[language])
 }
-const archiveName=document.querySelector('#archiveTitle')
-if(archiveName)bindings.push(()=>archiveName.firstChild.nodeValue=language==='en'?'Articles':'글 목록')
-for(const node of document.querySelectorAll('header,header *,footer *,#archive .cka-link b,.archive-actions .private-posts,dialog,dialog *,#order,.jump')){
- for(const attr of ['aria-label','placeholder']){
-  const value=node.getAttribute(attr)
-  if(Object.hasOwn(translations,value))bindings.push(()=>node.setAttribute(attr,tr(value)))
+for(const node of document.querySelectorAll('[data-label-ko]')){
+ bindings.push(()=>node.setAttribute('aria-label',language==='en'?node.dataset.labelEn:node.dataset.labelKo))
+}
+
+for (const link of document.querySelectorAll('.site-footer a')) {
+ const ko=Object.keys(footerLabels).find(k=>[k,footerLabels[k]].includes(link.textContent))
+ if (ko) bindings.push(()=>link.textContent=language==='en'?footerLabels[ko]:ko)
+}
+document.querySelector('#top').onclick=()=>{
+ document.querySelector('header .label').focus()
+ window.scrollTo(0,0)
+}
+const menuButton=document.querySelector('#menuToggle')
+const menu=document.querySelector('#menu')
+if(menuButton&&menu){
+ document.documentElement.classList.add('has-menu')
+ function setMenu(open){
+  menuButton.setAttribute('aria-expanded',String(open))
+  menu.classList.toggle('visible',open)
  }
- if(!node.children.length&&Object.hasOwn(translations,node.textContent)){
-  const value=node.textContent
-  bindings.push(()=>node.textContent=tr(value))
+ menuButton.onclick=()=>{
+  const open=!menu.classList.contains('visible')
+  setMenu(open)
+  if(open)menu.querySelector('a').focus({preventScroll:true})
  }
+ document.addEventListener('click',e=>{if(!menuButton.contains(e.target))setMenu(false)})
+ document.addEventListener('focusin',e=>{if(!menu.contains(e.target)&&e.target!==menuButton)setMenu(false)})
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.classList.contains('visible')){setMenu(false);menuButton.focus()}
+ })
 }
 // Home and About switch in place so an open article keeps its position.
 const basePath=location.pathname.replace(/^\/en\//,'/')
@@ -88,9 +74,14 @@ function useLanguage(next){
  if(location.pathname!==path)history.replaceState(history.state,'',path+location.search+location.hash)
  const english=next==='en'
  languageButton.lang=english?'ko':'en'
- languageButton.textContent=english?'한국어':'EN'
+ languageButton.textContent=english?'한국어':'English'
  languageButton.title=english?'한국어로 전환':'Switch to English'
  languageButton.setAttribute('aria-label',languageButton.title)
+ menu.setAttribute('aria-label',english?'Main navigation':'주 메뉴')
+ menuButton.setAttribute('aria-label',english?'Menu':'메뉴')
+ menu.querySelector('[data-github]').textContent=english?'Visit GitHub':'GitHub 보기'
+ const dns=document.querySelector('[data-dns]')
+ if(dns)dns.search='?lang='+language
  for(const bind of bindings)bind()
  document.dispatchEvent(new Event('languagechange-blog'))
 }

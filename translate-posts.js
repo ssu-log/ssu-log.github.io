@@ -108,7 +108,7 @@ const postEnglish=(()=>{
     apply?.(result)
    }
    status('')
-   if(language==='en'){results();layout()}
+   if(language==='en'){results()}
   }catch{
    queue=[];reset()
    if(language==='en')status('Translation unavailable. Showing original text where needed.',true)
@@ -122,15 +122,13 @@ const postEnglish=(()=>{
   const body=[]
   for(const item of items){
    if(item.source.lang==='en')continue
-   const {story,spread,visual}=item
-   const title=story.querySelector('.story-title').firstChild
+   const {story,link,summary}=item
+   const title=link.firstChild
    if(title&&korean.test(title.data))queue.push({node:title,run:generation,apply:value=>{
-    item.heading=value
-    spread.querySelector('h2').textContent=value
-    item.rowTitle.textContent=value
-    visual.setAttribute('aria-label','Enlarge illustration for '+value)
+    story.setAttribute('aria-label',value)
+    label(item)
     if(selectedArt===item)artTitle.textContent=value
-    results();layout()
+    results()
    }})
    const content=story.querySelector('div')
    const lead=content.querySelector('p')
@@ -139,8 +137,8 @@ const postEnglish=(()=>{
     if(!korean.test(node.data)||node.parentElement.closest('pre,code,kbd,samp,script,style,svg,math,[translate=no],.notranslate'))continue
     const first=lead?.contains(node)
     const job={node,run:generation,apply:first?()=>{
-     spread.querySelector('p').textContent=lead.textContent.slice(0,130)
-     layout()
+     summary.textContent=lead.textContent.slice(0,130)
+     results()
     }:null}
     if(first)queue.push(job);else body.push(job)
    }

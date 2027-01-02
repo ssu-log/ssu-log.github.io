@@ -22,41 +22,33 @@
   {% if translation or ko_url == '/cka/' %}
   <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
   {% endif %}
-  <link rel="stylesheet" href="/assets/cka/series.css">
-
-<link rel="stylesheet" href="/design.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="/assets/cka/series.css?v={{ site.time | date: '%s' }}">
+  {% include site-style.html %}
 </head>
 <body class="cka-page{% unless original.episode %} lab-index{% endunless %}">
-  <header>
-    {% include wordmark.html %}
-    <nav>
-      <a href="{{ prefix }}/#archive">{% if prefix == '/en' %}Articles{% else %}글 목록{% endif %}</a>
-      {% if prefix == '/en' %}
-      <a id="language" lang="ko" href="{{ ko_url }}" aria-label="한국어로 전환">한국어</a>
-      {% elsif translation or ko_url == '/cka/' %}
-      <a id="language" lang="en" href="{{ en_url }}" aria-label="Switch to English">EN</a>
-      {% endif %}
-    </nav>
-  </header>
-  <main>
+  {% include site-header.html %}
+  <main id="start">
     {% if original.episode %}
     <article>
-      <div class="byline">
-        {% if prefix == '/en' %}<a href="/en/cka/">CKA Lab Notes</a> · Part {{ original.episode }}{% else %}<a href="/cka/">CKA 실습 노트</a> · {{ original.episode }}편{% endif %}
-        <time datetime="{{ original.date | date_to_xmlschema }}">{{ original.date | date: "%Y.%m.%d" }}</time>
-      </div>
+      {% include cover.html entry=original eager=true %}
       <h1>{{ page.title | escape }}</h1>
+      <div class="post-info">
+        <a href="{{ prefix }}/about.html">Sun</a>
+        <time datetime="{{ original.date | date_to_xmlschema }}">{% if en %}{{ original.date | date: "%B %-d, %Y" }}{% else %}{{ original.date | date: "%Y년 %-m월 %-d일" }}{% endif %}</time>
+      </div>
       <div class="cka-body">{{ content }}</div>
     </article>
     <footer>
-      {% if prefix == '/en' %}<a href="/en/cka/">All CKA Lab Notes</a><a href="#">Back to top</a>
-      {% else %}<a href="/cka/">CKA 실습 노트 전체 보기</a><a href="#">맨 위로</a>{% endif %}
+      {% if prefix == '/en' %}<a href="/en/cka/">All CKA Lab Notes</a><a href="#start">Back to top</a>
+      {% else %}<a href="/cka/">CKA 실습 노트 전체 보기</a><a href="#start">맨 위로</a>{% endif %}
     </footer>
     {% else %}
     <h1>{{ page.title | escape }}</h1>
     {{ content }}
     {% endif %}
   </main>
-  <script src="/language.js?v=2"></script>
+  {% include site-footer.html %}
+  <script src="/language.js?v={{ site.time | date: '%s' }}"></script>
+  <script src="/assets/cka/{% if original.episode %}contents{% else %}topics{% endif %}.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

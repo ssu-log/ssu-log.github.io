@@ -1,7 +1,10 @@
-{% assign preview_key = post.url | split: '/' | last %}
+{% assign preview_key = include.entry.url | default: post.url | split: '/' | last %}
 {% assign preview_path = preview_key | prepend: '/assets/cka/preview-' | append: '.svg' %}
-{% assign preview = site.static_files | where: 'path', preview_path | first %}
+{% assign preview = site.pages | where: 'url', preview_path | first %}
+{% unless preview %}
+  {% assign preview = site.static_files | where: 'path', preview_path | first %}
+{% endunless %}
 {% if preview %}
-<img class="lab-preview" width="480" height="288" loading="lazy" decoding="async"
-     src="{{ preview_path | relative_url }}" alt="">
+<img class="{% if include.cover %}cover-image{% else %}lab-preview{% endif %}" width="480" height="288"
+     {% unless include.eager %}loading="lazy"{% endunless %} decoding="async" src="{{ preview_path | relative_url }}" alt="">
 {% endif %}

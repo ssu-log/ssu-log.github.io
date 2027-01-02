@@ -1,0 +1,23 @@
+<aside class="side">
+  <section class="side-box">
+    <h2 data-ko="CKA 실습 순서" data-en="CKA reading order">{% if en %}CKA reading order{% else %}CKA 실습 순서{% endif %}</h2>
+    <ol>
+      {% assign ordered = site.categories.cka | sort: 'episode' %}
+      {% for lesson in ordered limit:3 %}
+      {% assign path = lesson.url | prepend: '/en' %}
+      {% assign translated = site.translations | where: 'url', path | first %}
+      <li><a data-local href="{{ prefix }}{{ lesson.url }}">
+        <span>{{ lesson.episode }}</span>
+        <div><strong data-ko="{{ lesson.title | escape }}" data-en="{{ translated.title | default: lesson.title | escape }}">{% if en %}{{ translated.title | escape }}{% else %}{{ lesson.title | escape }}{% endif %}</strong>
+        <small>Sun</small></div>
+      </a></li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section class="side-box resources">
+    <h2 data-ko="실습 자료" data-en="Lab resources">{% if en %}Lab resources{% else %}실습 자료{% endif %}</h2>
+    <a href="/assets/cka/01-service.yaml"><small>Kubernetes Service</small><strong>01-service.yaml</strong></a>
+    <a href="/assets/cka/02-selector.yaml"><small>Service Selector</small><strong>02-selector.yaml</strong></a>
+    <a href="/assets/cka/03-dns.html?lang={{ page.lang }}" data-dns><small>CoreDNS</small><strong data-ko="DNS 조회 따라가기" data-en="Trace a DNS lookup">{% if en %}Trace a DNS lookup{% else %}DNS 조회 따라가기{% endif %}</strong></a>
+  </section>
+</aside>

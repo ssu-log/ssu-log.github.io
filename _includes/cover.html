@@ -1,0 +1,2 @@
+{% capture artwork %}{% include cka-preview.html entry=include.entry cover=true eager=include.eager %}{% endcapture %}
+<span class="cover" aria-hidden="true">{{ artwork | strip }}</span>

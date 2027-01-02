@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="288" viewBox="0 0 480 288" role="img">
+  <title>{{ page.description | escape }}</title>
+  <style>
+    text { font:700 20px Arial,sans-serif; letter-spacing:-.6px; fill:#173d42; text-anchor:middle }
+    .ns { font:600 16px ui-monospace,monospace; letter-spacing:-.5px; fill:#4c716e }
+    .err { fill:#b5361c }
+    .ok { fill:#006a5a }
+    .route,.fault { fill:none; stroke-linejoin:round; stroke-linecap:round; stroke-width:4 }
+    .route { stroke:#13867d; marker-end:url(#arrow) }
+    .fault { stroke:#ec5e3b; stroke-dasharray:5 8 }
+    .boundary { fill:#fff; fill-opacity:.22; stroke:#7caca4; stroke-dasharray:5 6; stroke-width:1.5 }
+  </style>
+  <defs>
+    <linearGradient id="paper" x2=".85" y2="1">
+      <stop stop-color="#fff2d8"/><stop offset=".47" stop-color="#fff9ee"/><stop offset="1" stop-color="#dbf0e9"/>
+    </linearGradient>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#194b4d" opacity=".11"/>
+    </pattern>
+    <marker id="arrow" orient="auto" markerWidth="4" markerHeight="4" refX="3.6" refY="2">
+      <path d="M0 0 4 2 0 4 .55 2Z" fill="#13867d"/>
+    </marker>
+    <radialGradient id="shade">
+      <stop stop-color="#093d44" stop-opacity=".25"/><stop offset="1" stop-color="#093d44" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coral" cx="35%" cy="23%" r="73%">
+      <stop stop-color="#ff9972"/><stop offset=".56" stop-color="#fb552b"/><stop offset="1" stop-color="#d73612"/>
+    </radialGradient>
+    <g id="fail">
+      <ellipse rx="20" ry="6" cy="16" fill="url(#shade)"/>
+      <circle r="16" fill="url(#coral)" stroke="#fffaf3" stroke-width="2"/>
+      <path d="M-5-5 5 5M-5 5 5-5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- The four models share a transparent WebP sheet. Coordinates use the original 1254px grid. -->
+    <image id="models" width="1254" height="1254" xlink:href="data:image/webp;base64,{% include cka-nodes.webp.b64 %}"/>
+    <g id="client">
+      <ellipse rx="44" ry="10" cy="42" fill="url(#shade)"/>
+      <svg x="-46" y="-47" width="92" height="94" viewBox="56 72 522 534"><use xlink:href="#models"/></svg>
+    </g>
+    <g id="svc">
+      <ellipse rx="55" ry="11" cy="43" fill="url(#shade)"/>
+      <svg x="-47" y="-46" width="94" height="92" viewBox="660 56 545 532"><use xlink:href="#models"/></svg>
+    </g>
+    <g id="pod">
+      <ellipse rx="42" ry="10" cy="34" fill="url(#shade)"/>
+      <svg x="-35" y="-37" width="70" height="74" viewBox="65 671 503 531"><use xlink:href="#models"/></svg>
+    </g>
+    <g id="dns">
+      <ellipse rx="58" ry="11" cy="40" fill="url(#shade)"/>
+      <svg x="-47" y="-46" width="94" height="92" viewBox="641 672 553 540"><use xlink:href="#models"/></svg>
+    </g>
+  </defs>
+  <rect width="480" height="288" fill="url(#paper)"/>
+  <rect width="480" height="288" fill="url(#grid)"/>
+  {{ content }}
+</svg>

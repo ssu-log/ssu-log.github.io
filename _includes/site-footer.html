@@ -1,0 +1,22 @@
+<footer class="site-footer">
+  <div>
+    <section>
+      <strong>Articles</strong>
+      <a data-local href="{{ prefix }}/#archive">{% if en %}All articles{% else %}전체 아티클{% endif %}</a>
+      <a data-local href="{{ prefix }}/cka/">{% if en %}CKA Lab Notes{% else %}CKA 실습 노트{% endif %}</a>
+      <a data-local href="{{ prefix }}/#diagrams">{% if en %}Lab diagrams{% else %}실습 다이어그램{% endif %}</a>
+    </section>
+    <section>
+      <strong>About</strong>
+      <a data-local href="{{ prefix }}/about.html">Sun</a>
+      <a href="https://github.com/sun912">GitHub</a>
+      <a href="https://www.linkedin.com/in/sun912/">LinkedIn</a>
+    </section>
+    <section>
+      <strong>Workspace</strong>
+      <a class="draft-link" href="/drafts.html">{% if en %}Drafts{% else %}초안함{% endif %}</a>
+      <a class="private-posts" href="https://github.com/login?return_to=%2Fssu-log%2Fblog-private" rel="noreferrer nofollow">{% if en %}Private posts{% else %}비공개 글{% endif %}</a>
+    </section>
+  </div>
+  <button id="top" type="button">© {{ site.title }}</button>
+</footer>

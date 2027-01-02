@@ -1,5 +1,6 @@
 <p>{{ page.description | escape }}</p>
 {% assign episodes = site.categories.cka | sort: "episode" %}
+<div class="columns">
 <ol class="episodes">
   {% for post in episodes %}
   {% assign entry = post %}
@@ -9,13 +10,18 @@
   {% endif %}
   {% if entry %}
   <li><a href="{{ entry.url | relative_url }}">
-    <div class="episode-copy">
-    <div class="byline">{% if page.lang == 'en' %}Part {{ post.episode }}{% else %}{{ post.episode }}편{% endif %} <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
-    <h2>{{ entry.title | escape }}</h2>
-    <p>{{ entry.description | escape }}</p>
+    <div class="episode-copy" data-tags="{{ post.topics | escape }}">
+      <div class="byline"><span class="badge">{% if page.lang == 'en' %}Part {{ post.episode }}{% else %}{{ post.episode }}편{% endif %}</span><span class="author">Sun</span></div>
+      <h2>{{ entry.title | escape }}</h2>
+      <p>{{ entry.description | escape }}</p>
     </div>
     {% include cka-preview.html %}
   </a></li>
   {% endif %}
   {% endfor %}
 </ol>
+<aside class="side-box filters" hidden>
+  <div><h2>{% if page.lang == 'en' %}Topics{% else %}주제 카테고리{% endif %}</h2>
+    <button>{% if page.lang == 'en' %}Reset{% else %}초기화{% endif %}</button></div>
+</aside>
+</div>

@@ -1,0 +1,37 @@
+{% assign en = false %}{% assign prefix = '' %}
+{% if page.lang == 'en' %}{% assign en = true %}{% assign prefix = '/en' %}{% endif %}
+<header class="site-header">
+  {% include wordmark.html %}
+  <nav id="menu" aria-label="{% if en %}Main navigation{% else %}주 메뉴{% endif %}" data-nav-label>
+    <a href="{{ prefix }}/#archive" data-local{% if page.layout == 'home' %} aria-current="page"{% endif %}>Articles</a>
+    <a href="{{ prefix }}/cka/" data-local{% if page.layout == 'cka' %} aria-current="location"{% endif %}>CKA Lab Notes</a>
+    <a href="{{ prefix }}/about.html" data-local{% if page.layout == 'about' %} aria-current="page"{% endif %}>About</a>
+    <div class="actions">
+      {% if page.layout == 'cka' %}
+        {% if en %}<a id="language" lang="ko" href="{{ ko_url }}" aria-label="한국어로 전환">한국어</a>
+        {% elsif translation or ko_url == '/cka/' %}<a id="language" lang="en" href="{{ en_url }}" aria-label="Switch to English">English</a>{% endif %}
+      {% else %}
+        <button type="button" id="language" aria-label="Switch to English">English</button>
+      {% endif %}
+      <a class="github" href="https://github.com/sun912" target="_blank" rel="noopener" data-github>{% if en %}Visit GitHub{% else %}GitHub 보기{% endif %}</a>
+    </div>
+  </nav>
+  <button class="icon" type="button" id="find" aria-haspopup="dialog" aria-label="{% if en %}Search{% else %}검색{% endif %}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+  </button>
+  <button class="icon" id="menuToggle" aria-controls="menu" aria-expanded="false" aria-label="{% if en %}Menu{% else %}메뉴{% endif %}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+</header>
+<dialog id="directory" aria-label="{% if en %}Search articles{% else %}아티클 검색{% endif %}">
+  <div class="search-inner">
+    <div class="search-top">
+      <strong class="search-brand">{{ site.title }}</strong>
+      <button class="icon" id="exit" aria-label="{% if en %}Close{% else %}닫기{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <input id="query" type="search" autocomplete="off" autofocus aria-keyshortcuts="/" aria-controls="results" aria-label="{% if en %}Search articles{% else %}아티클 검색{% endif %}">
+    <div class="result-meta"><span id="count" role="status"></span><button id="order"></button></div>
+    <div id="results"></div>
+  </div>
+</dialog>
+<script defer src="/assets/search.js?v={{ site.time | date: '%s' }}"></script>

@@ -10,8 +10,14 @@ site = Path(sys.argv[1] if len(sys.argv) > 1 else '_site')
 class Listing(HTMLParser):
     def __init__(self, path):
         super().__init__()
+        self.controls = set()
+        self.headlines = []
         self.images = []
+        self.cover_images = []
         self.links = []
+        self.feature_url = None
+        self.covers = []
+        self.scripts = set()
         self.css = []
         self.wordmarks = []
         file = site / path if path.endswith('.html') else site / path / 'index.html'
@@ -19,46 +25,102 @@ class Listing(HTMLParser):
         self.feed(file.read_text(encoding='utf-8'))
         if self.mark_count != 1:
             sys.exit(f'{file} missing or duplicate sunrise')
-        if '/design.css' not in self.css:
-            sys.exit(f'{path} missing design.css')
+        if not {'/design.css', '/assets/fonts/font.css'} <= set(self.css):
+            sys.exit(f'{path} missing common stylesheets or fonts')
+        for script in self.scripts:
+            if script.startswith('/') and not (site / script.lstrip('/')).is_file():
+                sys.exit(f'{path} missing {script}')
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if 'id' in a:
+            self.controls.add(a['id'])
+        if tag == 'a' and a.get('class') == 'headline':
+            self.headlines.append(a['href'])
+        if tag == 'a' and a.get('id') == 'featureLink':
+            self.feature_url = a.get('href')
+        if tag == 'span' and 'cover' in a.get('class', '').split():
+            self.covers.append(a['class'])
+        if tag == 'script' and 'src' in a:
+            self.scripts.add(a['src'].partition('?')[0])
         if tag == 'link':
             self.css.append(a.get('href').partition('?')[0])
         if tag == 'a' and a.get('class') == 'label':
             self.wordmarks.append(a.get('href'))
         if tag == 'span' and a.get('class') == 'mark' and a.get('aria-hidden') == 'true':
             self.mark_count += 1
+        if tag == 'img' and 'cover-image' in a.get('class', '').split():
+            self.cover_images.append(a['src'])
         if tag == 'img' and 'lab-preview' in a.get('class', '').split():
             self.images.append(a['src'])
-        if tag == 'a' and a.get('id') != 'language' and a.get('href', '').startswith(('/cka/', '/en/cka/')):
+        # The series root in the header is navigation, not an episode.
+        href = a.get('href', '')
+        if (tag == 'a' and a.get('id') != 'language' and href not in ('/cka/', '/en/cka/')
+                and href.startswith(('/cka/', '/en/cka/'))):
             self.links.append(a['href'])
 
 
-if not (site / 'design.css').is_file():
-    sys.exit('Missing design.css')
+for asset in ('design.css', 'assets/cka/series.css', 'assets/covers/network.avif', 'assets/sun.svg',
+              'assets/fonts/font.css', 'assets/fonts/OFL.txt'):
+    if not (site / asset).is_file():
+        sys.exit(f'Missing {asset}')
+for weight in ('Regular', 'Medium', 'SemiBold', 'Bold'):
+    if not (site / 'assets/fonts' / f'Pretendard-{weight}.subset.woff2').is_file():
+        sys.exit(f'Missing Pretendard {weight}')
 for prefix in ('', 'en/'):
     listing = Listing(prefix + 'cka')
     home = Listing(prefix)
-    for page in [home, listing, Listing(prefix + "about.html"), *(Listing(url.strip('/')) for url in listing.links)]:
+    articles = [Listing(url.strip('/')) for url in listing.links]
+    for page in [home, listing, Listing(prefix + 'about.html'), *articles]:
+        if not {'find', 'directory', 'query', 'results', 'order', 'menuToggle'} <= page.controls:
+            sys.exit(f'Missing navigation or search controls on /{prefix}')
+        if not {'/language.js', '/assets/search.js'} <= page.scripts:
+            sys.exit(f'Missing shared navigation scripts on /{prefix}')
         if page.wordmarks != ['/' + prefix]:
             sys.exit(f'Check shared wordmark for /{prefix}')
+    if not home.headlines or home.feature_url != home.headlines[0]:
+        sys.exit(f'Check featured article on /{prefix}')
+    if not home.covers or not all(len(article.covers) == 1 for article in articles):
+        sys.exit(f'Check featured and article covers on /{prefix}')
+    if '/assets/home.js' not in home.scripts or '/assets/cka/topics.js' not in listing.scripts:
+        sys.exit(f'Check home and topic scripts on /{prefix}')
+    if not all('/assets/cka/contents.js' in article.scripts for article in articles):
+        sys.exit(f'Check table of contents scripts on /{prefix}cka/')
+    if not {'archive', 'projects', 'archiveRows', 'diagrams', 'artView'} <= home.controls:
+        sys.exit(f'Missing archive controls on /{prefix}')
+    if not set(listing.links) <= set(home.headlines):
+        sys.exit(f'Missing published CKA headline links on /{prefix}')
+    if len(set(home.headlines)) != len(home.headlines):
+        sys.exit(f'Duplicate articles on /{prefix}')
     expected = ['/assets/cka/preview-' + Path(url).name + '.svg' for url in listing.links]
     if not expected or expected != listing.images or sorted(expected) != sorted(home.images):
         sys.exit(f'Check {prefix}cka previews. Expected {expected}, got {listing.images}, home {home.images}')
-    for url in expected:
+    ordered = ['/assets/cka/preview-' + Path(url).name + '.svg'
+               for url in home.headlines if url in listing.links]
+    if home.cover_images != ordered:
+        sys.exit(f'Check the order of CKA thumbnails on /{prefix}')
+    for article, url in zip(articles, expected):
+        if article.cover_images != [url]:
+            sys.exit(f'Check the cover on the article using {url}')
         svg = ElementTree.parse(site / url.lstrip('/')).getroot()
         if svg.get('viewBox') != '0 0 480 288' or not svg.findtext('{*}title'):
             sys.exit(f'Check viewBox and title in {url}')
-    print(f'Checked {len(expected)} diagrams on /{prefix} and /{prefix}cka/')
+        sheet = svg.find('.//{*}image[@id="models"]')
+        href = '{http://www.w3.org/1999/xlink}href'
+        if sheet is None or not sheet.get(href, '').startswith('data:image/webp;base64,UklGR'):
+            sys.exit(f'Check embedded 3D icons in {url}')
+        ids = {node.get('id') for node in svg.iter()}
+        for use in svg.iterfind('.//{*}use'):
+            if use.get(href, '').lstrip('#') not in ids:
+                sys.exit(f'Unknown diagram element {use.get(href)} in {url}')
+    print(f'Checked {len(expected)} 3D diagrams on /{prefix} and /{prefix}cka/')
 
 if Listing('drafts.html').wordmarks != ['/']:
     sys.exit('Check the draft manager wordmark')
-print('Checked shared wordmarks on home, CKA, About and Drafts')
+print('Checked featured links, covers, search, fonts, scripts and shared wordmarks')
 
 css = (site / 'design.css').read_text()
-if any(x not in css for x in ('var(--brand-size)', 'header .label', 'header .label .mark')):
+if any(x not in css for x in ('--paper:#fff', 'var(--brand-size)', 'header .label', 'header .label .mark', 'var(--list-title)')):
     sys.exit('Check the shared site wordmark')
 for name in ('01-service.svg', '02-selector.svg', '03-dns.html'):
     diagram = (site / 'assets/cka' / name).read_text()

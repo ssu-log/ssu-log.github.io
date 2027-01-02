@@ -9,11 +9,11 @@ lang: ko
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
 <title>초안함 · sunnie side up</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f6f2e9;color:var(--lab-ink);font:1rem/1.6 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:#fff;color:var(--lab-ink);font:1rem/1.6 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 header,nav,.bar,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
 header,.bar{justify-content:space-between}
 header{flex-wrap:nowrap}
@@ -22,22 +22,22 @@ main{width:min(88%,38rem);margin:clamp(3rem,11vh,8rem) auto}
 h1{font-size:var(--list-heading);letter-spacing:-.04em;margin:1rem 0}
 p,small{color:var(--lab-muted);font-size:var(--list-copy);line-height:1.75}
 small{font-size:var(--list-meta)}
-button,.action{font:600 var(--list-nav)/1.4 Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;border:1px solid #194b4d55;min-height:44px;border-radius:2rem;padding:.6rem 1rem;cursor:pointer;color:inherit;background:transparent}
+button,.action{font:600 var(--list-nav)/1.4 Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;border:1px solid #194b4d55;min-height:44px;border-radius:.5rem;padding:.6rem 1rem;cursor:pointer;color:inherit;background:transparent}
 #lang{padding-inline:.7rem}
 .primary,button:hover,.action:hover{background:var(--lab-ink);color:var(--lab-paper)}
-.primary:hover{background:#28665e}
+.primary:hover{background:var(--lab-focus)}
 .tools{margin:1.6rem 0}
 :focus-visible{outline:2px solid var(--lab-focus);outline-offset:3px}
-.lock{display:inline-flex;padding:.7rem;border-radius:50%;background:#ffdb83}
+.lock{display:inline-flex;padding:.7rem;border-radius:50%;background:#ffefbe}
 ul{list-style:none;padding:0}
 li{border-top:1px solid #194b4d30;padding:.75rem 0;display:flex;align-items:center;gap:1rem;justify-content:space-between}
 li button{flex:none}
 [hidden]{display:none}
 </style>
-<link rel="stylesheet" href="/design.css?v={{ site.time | date: '%s' }}">
+{% include site-style.html %}
 <script defer src="/drafts.js?v={{ site.time | date: '%s' }}"></script>
 </head>
-<body>
+<body class="drafts">
 <header>{% include wordmark.html %}<nav><a id="archiveLink" href="/#archive" data-en="Articles">글 목록</a><button id="lang">EN</button></nav></header>
 <main>
 <div class="lock" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg></div>

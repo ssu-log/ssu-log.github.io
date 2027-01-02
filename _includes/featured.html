@@ -1,0 +1,21 @@
+{% assign featured = site.posts | first %}
+{% if featured %}
+{% assign lead = featured %}
+{% if en %}
+  {% assign path = featured.url | prepend: '/en' %}
+  {% assign lead = site.translations | where: 'url', path | first | default: featured %}
+{% endif %}
+<section class="featured" aria-label="{% if en %}Featured articles{% else %}추천 아티클{% endif %}" data-label-ko="추천 아티클" data-label-en="Featured articles" aria-roledescription="carousel">
+  <a id="featureLink" href="{{ lead.url | relative_url }}">
+    <div class="lead-copy" aria-live="polite" aria-atomic="true">
+      <h1>{{ lead.title | escape }}</h1>
+      <p>{{ lead.description | default: lead.excerpt | strip_html | escape }}</p>
+    </div>
+    <span class="cover cover-feature cover-{{ featured.episode | default: 'general' }}" aria-hidden="true"></span>
+  </a>
+  <div class="arrows" hidden>
+    <button data-dir="-1" data-label-ko="이전 아티클" data-label-en="Previous article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 7-5 5 5 5"/></svg></button>
+    <button data-dir="1" data-label-ko="다음 아티클" data-label-en="Next article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 7 5 5-5 5"/></svg></button>
+  </div>
+</section>
+{% endif %}
