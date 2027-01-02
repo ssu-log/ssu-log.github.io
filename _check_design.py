@@ -65,3 +65,10 @@ for name in ('01-service.svg', '02-selector.svg', '03-dns.html'):
     required = ['client', 'svc', 'pod'] + (['dns'] if name.endswith('.html') else ['fail'])
     if any(f'id="{icon}"' not in diagram for icon in required):
         sys.exit(f'Check inline system icons in {name}')
+
+gateway = (site / 'drafts.html').read_text()
+if ('https://github.com/sun912/ssu-drafts"' not in gateway
+        or 'login?return_to=%2Fsun912%2Fssu-drafts' not in gateway
+        or '<section id="recovery" hidden>' not in gateway
+        or 'id="editor"' in gateway):
+    sys.exit('Check private draft destination and local recovery visibility')
