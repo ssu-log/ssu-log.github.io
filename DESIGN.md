@@ -34,3 +34,7 @@ published: false
 - Jekyll 빌드 후 `python3 _scripts/check_english.py _site`와 `python3 _check_design.py _site`를 실행한다. 두 번째 검사는 양쪽 목록과 홈의 SVG 연결, 크기, 제목, 공통 CSS 누락을 검사한다.
 - 320, 390, 560, 768, 1280px에서 한국어와 영어의 메뉴, 제목 줄바꿈, 목록 순서와 그림을 대조한다. 글 열기와 접기, 확대 후 좌우 이동, 언어 전환, 이미지 없는 일반 글도 확인한다.
 - 배포 후 [홈](https://ssu-log.github.io/#archive), [목차](https://ssu-log.github.io/cka/), [영문 목차](https://ssu-log.github.io/en/cka/)를 확인한다.
+
+## 초안함
+
+하단 초안함은 목록과 같은 글자 크기 변수를 사용한다. 입력란은 최소 16px, 버튼은 최소 높이 44px이다. 자동 저장 실패와 영구 삭제 경고를 구분한다. 제목, 태그, 본문은 텍스트로만 표시하고 번역 서비스나 분석 도구로 보내지 않는다. 변경 시 새로고침, 검색, 휴지통 복원, Markdown 왕복, JSON 사본 복원과 저장 실패를 확인한다.

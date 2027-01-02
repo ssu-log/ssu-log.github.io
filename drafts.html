@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>초안함 · sunnie side up</title>
+<link rel="stylesheet" href="/design.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f2e9;color:var(--lab-ink);font:1rem/1.6 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header,nav,.bar,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+header,.bar{justify-content:space-between}
+header{padding:.8rem 5vw;border-bottom:1px solid #194b4d35}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+.brand{font:italic clamp(1.1rem,4vw,1.6rem) Georgia,serif;letter-spacing:-.055em}
+.brand:before{content:"";display:inline-block;width:.8em;height:.8em;background:linear-gradient(#ffb600 54%,#82bdb8 54%);border-radius:50%;margin-right:.3em}
+main{width:min(90%,50rem);margin:clamp(1.5rem,5vw,4rem) auto}
+h1{font-size:var(--list-heading);letter-spacing:-.04em;margin:0}
+button,input,textarea{font:inherit;border:1px solid #194b4d50;color:inherit;background:none;border-radius:.6rem;padding:.65rem .85rem;min-width:0}
+button{font-size:var(--list-nav);min-height:44px;border-radius:2rem}
+button:hover,button[aria-pressed=true],.primary{background:var(--lab-ink);color:var(--lab-paper)}
+:focus-visible{outline:2px solid var(--lab-focus);outline-offset:3px}
+input,textarea{width:100%;display:block;background:#fffcf5}
+textarea{min-height:38svh;resize:vertical;line-height:1.8}
+label{display:block;font-size:var(--list-meta);margin:1rem 0 .4rem}
+label input,label textarea{font-size:1rem;margin-top:.3rem}
+#title{font-weight:600;font-size:max(1rem,var(--list-title))}
+p,small,#status{color:var(--lab-muted);font-size:var(--list-meta)}
+#status{min-height:1.6em}
+#status.bad,.danger{color:var(--lab-focus)}
+.danger:hover{color:white;background:var(--lab-focus)}
+#list{margin:1rem 0;padding:0;list-style:none}
+li{display:flex;align-items:center;gap:.5rem;border-bottom:1px solid #194b4d35;padding:.8rem 0}
+li button:first-child{flex:1;text-align:left;border:0;border-radius:0;padding:.25rem 0;background:none;color:inherit;overflow-wrap:anywhere}
+li button:first-child:hover strong{text-decoration:underline}
+strong,small{display:block}
+strong{font-size:var(--list-title)}
+.tools{margin:1rem 0}
+[hidden]{display:none}
+</style>
+<script defer src="/drafts.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/">sunnie side up</a><nav><a id="archiveLink" href="/#archive" data-en="Articles">글 목록</a><button id="lang">EN</button></nav></header>
+<main>
+<section id="library">
+<div class="bar"><h1 data-en="Drafts">초안함</h1><button class="primary" id="create" data-en="+ New draft">＋ 새 초안</button></div>
+<p data-en="Autosaved only in this browser. No publishing or syncing. Back up before clearing site data or changing devices.">이 브라우저에만 자동 저장돼요. 공개되거나 동기화되지 않아요. 기기를 바꾸거나 사이트 데이터를 지우기 전에 백업하세요.</p>
+<div class="tools"><button id="active" aria-pressed="true" data-en="Drafts">작성 중</button><button id="trash" aria-pressed="false" data-en="Trash">휴지통</button></div>
+<input id="search" type="search" aria-label="초안 검색" placeholder="제목·태그·본문 검색">
+<ul id="list"></ul>
+<p id="empty"></p>
+<div class="tools"><button id="backup" data-en="Back up all (.json)">전체 백업 (.json)</button><button id="import" data-en="Import backup or Markdown">백업·Markdown 가져오기</button><input type="file" id="file" accept=".json,.md,.markdown" hidden></div>
+</section>
+<section id="editor" hidden>
+<div class="bar"><button id="back" data-en="← Drafts">← 초안함</button><button id="download" data-en="Export Markdown">Markdown 내보내기</button></div>
+<label><span data-en="Title">제목</span><input id="title" autocomplete="off"></label>
+<label><span data-en="Topics">태그</span><input id="topics" placeholder="Kubernetes · DNS" autocomplete="off"></label>
+<label><span data-en="Markdown">본문 · Markdown</span><textarea id="body" autocomplete="off"></textarea></label>
+<div class="bar"><button id="save" class="primary" data-en="Save">저장</button><button id="remove" class="danger" data-en="Move to trash">휴지통으로</button></div>
+</section>
+<p id="status" role="status"></p>
+</main>
+</body></html>

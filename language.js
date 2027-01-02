@@ -1,6 +1,7 @@
 const translations={
  "CKA 실습 노트": "CKA Lab Notes",
  "비공개 글": "Private posts",
+ "초안함": "Drafts",
  "프로젝트 보기": "View projects",
  "검색": "Search",
  "프로젝트 검색": "Search projects",
