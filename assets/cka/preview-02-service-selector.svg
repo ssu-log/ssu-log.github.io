@@ -1,31 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288" width="480" height="288" role="img">
-<title>api selects version 2. No Pod matches v2, v2 or v1.</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="288" viewBox="0 0 480 288" role="img">
+<title>The api Service selects version=2. Both v2 Pods and the v1 Pod are excluded.</title>
 <style>
-text{font:600 19px Arial,sans-serif;text-anchor:middle;fill:#173f42}
-.key{font:16px monospace;letter-spacing:.3px;fill:#476867}
-.note{font:600 17px monospace;fill:#a33c21}
-.light{fill:#fffaf0}
-.flow,.blocked{stroke:#28716c;stroke-width:2.5;fill:none;stroke-linejoin:round}
-.blocked{stroke:#bc512c;stroke-dasharray:6 5}
+text{font:600 19px Arial,sans-serif;fill:#193f48;text-anchor:middle}
+.ns{font:16px monospace;fill:#476867;text-anchor:start}
+.err{fill:#a33c21;font-size:18px}
+.ok{fill:#12675e;font-size:18px}
+.route,.fault{stroke:#28716c;stroke-width:2.7;stroke-linejoin:round;fill:none;marker-end:url(#arrow)}
+.fault{stroke:#c34825;stroke-dasharray:6 4;marker-end:none}
 </style>
+<defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#194b4d" opacity=".13"/></pattern>
+<marker id="arrow" orient="auto" markerWidth="5" markerHeight="5" refX="4.2" refY="2.5"><path d="M0 0 5 2.5 0 5Z" fill="#28716c"/></marker>
+<g id="client" stroke="#193f48" stroke-linejoin="round" stroke-width="2.8">
+<rect x="-33" y="-25" width="66" height="46" rx="6" fill="#ffdb83"/>
+<rect x="-26" y="-18" width="52" height="32" rx="2" fill="#193f48" stroke="none"/>
+<path d="M-4 21v7m8-7v7m-17 1h26" stroke-linecap="round"/>
+<path d="M-15-9l8 7-8 7M-1 5h13" stroke="#ffdb83" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+</g>
+<g id="svc">
+<path fill="#194b4d" d="M-3-35Q0-36 3-35L26-24Q29-23 30-19L36 7Q36 10 34 12L18 32Q16 34 13 34H-13Q-16 34-18 32L-34 12Q-36 10-36 7L-30-19Q-29-23-26-24Z"/>
+<g fill="none" stroke="#fff9ed" stroke-width="3.2" stroke-linejoin="round">
+<path d="M0-9V1M-17 10V1H17V10M0 1V10"/>
+<circle cy="-15" r="6" fill="#ffdb83" stroke="#ffdb83"/>
+<rect x="-21" y="10" width="8" height="8" rx="1"/><rect x="-4" y="10" width="8" height="8" rx="1"/><rect x="13" y="10" width="8" height="8" rx="1"/>
+</g></g>
+<g id="pod" stroke="#194b4d" stroke-width="2.6" stroke-linejoin="round">
+<path d="M0-27 25-14V14L0 27-25 14V-14Z" fill="#c7e7de"/>
+<path d="M0 0 25-14V14L0 27Z" fill="#56aea4"/>
+<path d="M0 0-25-14V14L0 27Z" fill="#98d6c9"/>
+<path d="M-13-20 12-7V3" fill="none"/>
+</g>
+<g id="fail"><circle r="13" fill="#c34825" stroke="#fff9ed" stroke-width="3"/><path d="M-4-4 4 4M-4 4 4-4" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
 <rect width="480" height="288" rx="20" fill="#fff9ed"/>
-<rect x="1" y="1" width="478" height="286" rx="19" stroke="#204c4926" fill="none"/>
-<circle cx="26" cy="26" r="7" fill="#ffb600"/>
-<text x="43" y="32" class="key" style="text-anchor:start">cka-d02 / selector</text>
-<path d="M20 50H460" stroke="#234e4933"/>
-<rect x="20" y="133" width="102" height="52" rx="26" fill="#ffdb83"/>
-<text x="71" y="165" class="">client</text>
-<path class="flow" d="M122 159H171m-8-6 8 6-8 6"/>
-<rect x="174" y="133" width="106" height="52" rx="10" fill="#194b4d"/>
-<text x="227" y="165" class="light">api :80</text>
-<text x="227" y="114" class="note">version=2</text>
-<path class="blocked" d="M280 159H306M326 159H350M330 159V94H350M330 159V224H350"/>
-<path stroke="#b43f23" stroke-width="3" stroke-linecap="round" d="M309 152l14 14m-14 0 14-14"/>
-<rect x="350" y="71" width="110" height="46" rx="10" fill="#c7e7de"/>
-<text x="405" y="100" class="">Pod · v2</text>
-<rect x="350" y="136" width="110" height="46" rx="10" fill="#c7e7de"/>
-<text x="405" y="165" class="">Pod · v2</text>
-<rect x="350" y="201" width="110" height="46" rx="10" fill="#e8e6dc"/>
-<text x="405" y="230" class="">Pod · v1</text>
-<text x="20" y="264" style="text-anchor:start" class="note">0 endpoints</text>
+<rect width="480" height="288" rx="20" fill="url(#grid)"/>
+<rect x="12" y="12" width="456" height="264" rx="13" fill="none" stroke="#73958f" stroke-dasharray="5 5" stroke-width="1.5"/><text x="26" y="36" class="ns">cka-d02</text>
+<use xlink:href="#client" transform="translate(69 139) scale(1)"/>
+<text x="69" y="196" class="">client</text>
+<path class="route" d="M108 139H172"/>
+<text x="140" y="123" class="">:80</text>
+<use xlink:href="#svc" transform="translate(214 139) scale(1)"/>
+<text x="214" y="196" class="">api svc</text>
+<path class="fault" d="M255 139H323V64H351M323 139H351M323 139V214H351"/>
+<use xlink:href="#fail" transform="translate(294 139) scale(1)"/><text x="214" y="77" class="err">version=2</text><text x="145" y="249" class="err">0 endpoints</text><use xlink:href="#pod" transform="translate(380 64) scale(0.86)"/><text x="432" y="71" class="">v2</text><use xlink:href="#pod" transform="translate(380 139) scale(0.86)"/><text x="432" y="146" class="">v2</text><use xlink:href="#pod" transform="translate(380 214) scale(0.86)"/><text x="432" y="221" class="">v1</text>
 </svg>
