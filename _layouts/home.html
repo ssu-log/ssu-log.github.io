@@ -58,18 +58,8 @@
   </section>
   {% if site.categories.cka.size > 0 %}{% include reading-order.html %}{% endif %}
   </div>
-  {% if site.categories.cka.size > 0 %}{% include lab-gallery.html %}{% endif %}
 </main>
 {% include site-footer.html %}
-<dialog id="artView" aria-labelledby="artTitle">
-  <button class="artFrame" data-label-ko="확대 닫기" data-label-en="Close preview"></button>
-  <div class="artTools">
-    <strong id="artTitle" aria-live="polite"></strong>
-    <button data-step="-1" data-label-ko="이전 그림" data-label-en="Previous diagram">←</button>
-    <button data-step="1" data-label-ko="다음 그림" data-label-en="Next diagram">→</button>
-    <button id="artExit" data-label-ko="닫기" data-label-en="Close">×</button>
-  </div>
-</dialog>
 <script src="/language.js?v={{ site.time | date: '%s' }}"></script>
 <script src="/translate-posts.js?v={{ site.time | date: '%s' }}"></script>
 <script src="/assets/home.js?v={{ site.time | date: '%s' }}"></script>

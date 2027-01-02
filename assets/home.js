@@ -1,14 +1,10 @@
 // Jekyll renders the initial list. Enhance those same rows for quick reading.
 const rows = document.querySelector('#archiveRows')
-const viewer = document.querySelector('#artView')
-const artFrame = viewer.querySelector('.artFrame')
-const artTitle = viewer.querySelector('#artTitle')
-let selectedArt
 
 const items = Array.from(rows.children, post => {
   const find = selector => post.querySelector(selector)
   const item = {
-    post, visual: document.querySelector('.visual[data-post="' + CSS.escape(find('template').dataset.url) + '"]'), link: find('.headline'), summary: find('.copy p'),
+    post, link: find('.headline'), summary: find('.copy p'),
     read: find('.read'), story: find('.story'), original: find('template[lang=ko]')
   }
   for (const tag of post.querySelectorAll('.topic')) {
@@ -17,13 +13,6 @@ const items = Array.from(rows.children, post => {
   item.read.hidden = false
   item.read.onclick = () => toggle(item, item.story.hidden)
   find('.fold').onclick = () => toggle(item, false)
-  if (item.visual) {
-    item.visual.disabled = false
-    item.visual.onclick = () => {
-      displayArt(item)
-      viewer.showModal()
-    }
-  }
   return item
 })
 
@@ -32,8 +21,6 @@ function label(item) {
   item.read.setAttribute('aria-expanded', String(open))
   item.read.querySelector('span').textContent = open ? tr('본문 접기') : language === 'en' ? 'Quick read' : '펼쳐 읽기'
   item.read.setAttribute('aria-label', item.read.textContent.trim() + ' · ' + item.link.textContent)
-  if (item.visual) item.visual.setAttribute('aria-label',
-    language === 'en' ? 'Enlarge diagram for ' + item.link.textContent : item.link.textContent + ' 그림 확대')
 }
 
 function toggle(item, open) {
@@ -153,42 +140,6 @@ function paginate(next = current) {
 function results(){
   showFeature()
   document.dispatchEvent(new Event('post-translation'))
-}
-function gallery() {
-  return Array.from(document.querySelectorAll('.diagram-grid .visual'), el => items.find(i => i.visual === el)).filter(Boolean)
-}
-function displayArt(item) {
-  selectedArt = item
-  artTitle.textContent = item.link.textContent
-  artFrame.replaceChildren(item.visual.firstElementChild.cloneNode(true))
-  for (const button of viewer.querySelectorAll('[data-step]')) button.disabled = gallery().length < 2
-}
-function advanceArt(step) {
-  const visible = gallery()
-  if (visible.length > 1) displayArt(visible[(visible.indexOf(selectedArt) + step + visible.length) % visible.length])
-}
-viewer.onclick = e => {
-  const button = e.target.closest('[data-step]')
-  if (button) advanceArt(Number(button.dataset.step))
-  else if (e.target === viewer || e.target.closest('.artFrame,#artExit')) viewer.close()
-}
-viewer.onkeydown = e => {
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    e.preventDefault()
-    advanceArt(e.key === 'ArrowLeft' ? -1 : 1)
-  }
-}
-let touchOrigin
-artFrame.ontouchstart = e => { touchOrigin = e.touches.length === 1 ? e.touches[0] : null }
-artFrame.ontouchend = e => {
-  if (!touchOrigin) return
-  const dx = e.changedTouches[0].clientX - touchOrigin.clientX
-  const dy = e.changedTouches[0].clientY - touchOrigin.clientY
-  touchOrigin = null
-  if (Math.abs(dx) > Math.max(45, Math.abs(dy)*1.5)) {
-    if (e.cancelable) e.preventDefault()
-    advanceArt(dx > 0 ? -1 : 1)
-  }
 }
 document.addEventListener('languagechange-blog', render)
 render()

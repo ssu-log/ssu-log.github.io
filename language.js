@@ -10,7 +10,7 @@ const translations={
  "배운 점": "What I learned"
 }
 const footerLabels={
- '전체 아티클':'All articles','CKA 실습 노트':'CKA Lab Notes','실습 다이어그램':'Lab diagrams',
+ '전체 아티클':'All articles','CKA 실습 노트':'CKA Lab Notes',
  '초안함':'Drafts','비공개 글':'Private posts'
 }
 const langKey='sunnie.language'

@@ -35,6 +35,8 @@ class Listing(HTMLParser):
         a = dict(attrs)
         if 'id' in a:
             self.controls.add(a['id'])
+        if tag == 'a' and a.get('href') in ('#diagrams', '/#diagrams', '/en/#diagrams'):
+            sys.exit('Remove the obsolete lab gallery link')
         if tag == 'a' and a.get('class') == 'headline':
             self.headlines.append(a['href'])
         if tag == 'a' and a.get('id') == 'featureLink':
@@ -119,15 +121,17 @@ for prefix in ('', 'en/'):
         sys.exit(f'Check home and topic scripts on /{prefix}')
     if not all('/assets/cka/contents.js' in article.scripts for article in articles):
         sys.exit(f'Check table of contents scripts on /{prefix}cka/')
-    if not {'archive', 'projects', 'archiveRows', 'diagrams', 'artView'} <= home.controls:
+    if {'diagrams', 'artView'} & home.controls or home.images:
+        sys.exit(f'Unexpected lab gallery on /{prefix}')
+    if not {'archive', 'projects', 'archiveRows'} <= home.controls:
         sys.exit(f'Missing archive controls on /{prefix}')
     if not set(listing.links) <= set(home.headlines):
         sys.exit(f'Missing published CKA headline links on /{prefix}')
     if len(set(home.headlines)) != len(home.headlines):
         sys.exit(f'Duplicate articles on /{prefix}')
     expected = ['/assets/cka/preview-' + Path(url).name + '.svg' for url in listing.links]
-    if not expected or expected != listing.images or expected != home.images:
-        sys.exit(f'Check {prefix}cka previews. Expected {expected}, got {listing.images}, home {home.images}')
+    if not expected or expected != listing.images:
+        sys.exit(f'Check {prefix}cka previews. Expected {expected}, got {listing.images}')
     ordered = ['/assets/cka/preview-' + Path(url).name + '.svg'
                for url in home.headlines if url in listing.links]
     if home.cover_images != ordered:
@@ -136,7 +140,7 @@ for prefix in ('', 'en/'):
         if article.cover_images != [url]:
             sys.exit(f'Check the cover on the article using {url}')
         check_preview(url)
-    print(f'Checked {len(expected)} 3D diagrams on /{prefix} and /{prefix}cka/')
+    print(f'Checked {len(expected)} 3D thumbnails on /{prefix} and /{prefix}cka/')
 
 if Listing('drafts.html').wordmarks != ['/']:
     sys.exit('Check the draft manager wordmark')

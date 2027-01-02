@@ -108,7 +108,7 @@ header .github:hover {background:#e5e8eb}
 #featureLink {display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:64px;min-height:280px}
 .lead-copy {padding:24px 0 64px}
 .lead-copy h1 {color:var(--ink)}
-.lead-copy h1,.copy h3,.episode-copy h2,.visual strong {text-wrap:balance}
+.lead-copy h1,.copy h3,.episode-copy h2 {text-wrap:balance}
 .lead-copy p,.copy p,.episode-copy p,#results p {
   font-size:var(--list-copy);line-height:1.6;color:var(--muted);
 }
@@ -215,7 +215,7 @@ a.badge:hover {background:#d1e8ff}
   }
 }
 
-/* Search and lab figures */
+/* Search */
 body:has(dialog[open]) {overflow:hidden}
 #directory {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;background:white;color:var(--body);border:0;padding:0;overflow:auto}
 #directory::backdrop {background:#fff}
@@ -238,27 +238,6 @@ body:has(dialog[open]) {overflow:hidden}
   #results a {gap:16px}
   #results h3 {font-size:1rem}
   #results .cover {width:28%}
-}
-.diagram-section {margin-top:76px}
-.diagram-grid {display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px}
-.visual {display:flex;flex-direction:column;align-items:start;gap:22px;text-align:left;cursor:zoom-in;background:var(--wash);border-radius:var(--panel-radius);padding:24px}
-.visual .lab-preview {width:100%}
-.visual strong {font-size:var(--list-title);line-height:1.45;color:var(--ink)}
-.visual small {font-size:.9375rem;line-height:1.6;color:var(--muted);background:white;border-radius:20px;padding:4px 12px;margin-top:auto}
-.visual:hover small {color:var(--blue)}
-#artView {width:min(94vw,54rem,115svh);max-height:94svh;border:none;padding:0;border-radius:1rem;background:#fff;color:var(--ink)}
-#artView::backdrop {background:#111827aa}
-.artFrame {display:block;width:100%;cursor:zoom-out}
-.artFrame img {width:100%}
-.artTools {display:flex;gap:.5rem;align-items:center;padding:.6rem 1rem}
-.artTools button {width:44px;height:44px;font-size:1.3rem;flex:none}
-.artTools button:disabled {color:#aaa}
-.artTools strong {flex:1;line-height:1.45}
-@media(max-width:768px) {
-  .diagram-section {margin-top:48px}
-  .diagram-grid {grid-template-columns:minmax(0,1fr);margin-top:24px}
-  .visual {padding:20px}
-  .artTools {gap:0;padding:.65rem;font-size:.9rem}
 }
 #translationStatus {position:fixed;z-index:20;bottom:1.25rem;right:4vw;max-width:92vw;background:white;box-shadow:0 3px 20px #142c4620;border-radius:.6rem;font-size:.875rem;padding:.75rem 1rem}
 #translationStatus button {text-decoration:underline}
@@ -294,8 +273,6 @@ address {margin-top:2.5rem;font-style:normal;border-top:1px solid var(--line)}
   body > header,body.drafts > header {flex-wrap:wrap;gap:0 .6rem;justify-content:flex-end}
   header .label {width:100%}
   .has-menu #menuToggle {margin-inline:0}
-  .artTools {flex-wrap:wrap}
-  .artTools strong {flex:1 0 100%}
   .about .bay {display:none}
   body > header {height:auto;min-height:var(--header)}
   #menu .actions {flex-wrap:wrap;margin:10px 0}

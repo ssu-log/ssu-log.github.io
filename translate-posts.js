@@ -127,7 +127,6 @@ const postEnglish=(()=>{
    if(title&&korean.test(title.data))queue.push({node:title,run:generation,apply:value=>{
     story.setAttribute('aria-label',value)
     label(item)
-    if(selectedArt===item)artTitle.textContent=value
     results()
    }})
    const content=story.querySelector('div')
