@@ -82,7 +82,7 @@ dialog{overscroll-behavior:contain}
 #directory{border-radius:4px}
 #directory .dialogtop{margin-bottom:12px}
 #results{max-height:47svh;overflow:auto}
-#results button{width:100%;text-align:left;display:grid;padding:19px 0;gap:6px;border-bottom:1px solid var(--line);font-size:19px;font-weight:600;overflow-wrap:anywhere}
+#results button{width:100%;text-align:left;display:grid;padding:19px 0;gap:6px;border-bottom:1px solid var(--line);font-size:var(--list-title);font-weight:600;overflow-wrap:anywhere}
 #results small{color:var(--tone);font:13px/1.6 monospace}
 footer{display:flex;align-items:center;justify-content:space-between;color:var(--tone);gap:24px;padding:48px var(--pad);font-size:14px;margin:0;flex-wrap:wrap}
 footer div{display:flex;gap:24px;align-items:center}
@@ -150,8 +150,8 @@ body{--bg:var(--sand);--ink:#20393b;--bright:#e57950;--hit:#ac4527}
 .backlist{margin-left:24px;border-bottom:1px solid;font-size:15px;padding:10px 0}
 #archive{position:relative;isolation:isolate;background:var(--sand);padding:clamp(64px,10svh,130px) var(--pad) 48px;min-height:calc(100svh - var(--head) - 126px)}
 .archivehead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:24px;border-bottom:1px solid currentColor}
-.archivehead h2{font:400 clamp(62px,8.7vw,148px)/1 'Times New Roman',serif;letter-spacing:-.069em}
-.archivehead h2 i{font:italic .31em Georgia,serif;vertical-align:super;color:var(--hit);letter-spacing:-.04em;margin-left:18px}
+.archivehead h2{font:400 var(--list-heading)/1.22 'Times New Roman',serif;letter-spacing:-.069em}
+.archivehead h2 i{font:italic .9375rem Georgia,serif;vertical-align:super;color:var(--hit);letter-spacing:-.04em;margin-left:10px}
 #archiveRows>p{margin:24px 0;color:var(--tone);font-size:15px;line-height:1.65;word-break:keep-all}
 .archive-actions{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.5vw,36px);white-space:nowrap}
 .private-posts{display:inline-flex;align-items:center;min-height:40px;gap:6px;text-decoration:underline;text-underline-offset:4px}
@@ -162,7 +162,7 @@ body{--bg:var(--sand);--ink:#20393b;--bright:#e57950;--hit:#ac4527}
 .entry{display:grid;width:100%;grid-template-columns:16% minmax(0,1fr) 23%;align-items:center;gap:16px;text-align:left;padding:32px 0;border-bottom:1px solid #243b3b40;overflow-wrap:anywhere}
 .entry time,.entry small{font:14px/1.4 'Courier New',monospace;color:#536460;letter-spacing:0}
 .entry small{text-align:right}
-.entry strong{font-size:clamp(21px,2.1vw,34px);letter-spacing:-.055em;line-height:1.4}
+.entry strong{font-size:var(--list-title);letter-spacing:-.055em;line-height:1.4}
 .entry em{font-style:normal;font-size:13px;color:var(--hit);font-weight:400;margin-left:9px;white-space:nowrap}
 #archive:focus,.story:focus{outline:none}
 #archive .credits{margin-top:clamp(60px,12vh,140px);font-size:13px;letter-spacing:0;line-height:1.85;color:#5c6661}
@@ -183,13 +183,13 @@ footer{border-top:1px solid #243b3b40}
 
  .graphic:after{background:linear-gradient(180deg,#2b253d6b 0%,#221d353b 34%,transparent 55%,#13252c7d 100%)}
  .entry{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:24px 0}
- .entry strong{order:3;width:100%;font-size:21px}
+ .entry strong{order:3;width:100%}
  .entry small,.entry time{font-size:13px}.entry small{max-width:62%}
  .archivehead{padding-bottom:14px}.archivehead h2 i{margin-left:10px}
  #archive{padding-top:56px;padding-bottom:30px;min-height:auto}
  #archive .credits{margin-top:65px}
 }
-@media(max-width:375px){.links{gap:10px;font-size:12px}.label{font-size:16px;gap:6px}.label .mark{width:18px}.archivehead h2{font-size:52px}}
+@media(max-width:375px){.links{gap:10px;font-size:12px}.label{font-size:16px;gap:6px}.label .mark{width:18px}}
 @media(max-width:450px){header .links{gap:13px;font-size:13px}header .label{font-size:16px;gap:7px}header .mark{width:19px}#archive{min-height:calc(100svh - var(--head) - 102px)}}
 @media(max-width:365px){header .links{gap:8px;font-size:12px}header .label{font-size:15px}header .mark{display:none}}
 
@@ -298,7 +298,9 @@ header #language:hover{background:#40211e;color:#fff1d9}
 .story{word-break:keep-all;overflow-wrap:anywhere}
 .story>div>h2{margin-top:2.5em}
 .story>div>p{margin:1.15em 0}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="/design.css">
+</head><body>
 <header><button class="label"><span class="mark"></span>sunnie side up</button><nav class="links"><button id="index">Projects</button><button id="articles">Articles</button><a id="about" href="/about.html" data-local>About</a><a href="https://github.com/sun912" target="_blank" rel="noopener">GitHub</a><button id="find" aria-label="검색"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button><button type="button" id="language" aria-label="Switch to English">EN</button></nav></header>
 <main>
 <div class="scene"><div class="hero"><h1>sunnie side up</h1>
@@ -334,6 +336,7 @@ header #language:hover{background:#40211e;color:#fff1d9}
   {% if translation %}
   <template lang="en" data-title="{{ translation.title | escape }}" data-url="{{ translation.url | relative_url }}" data-summary="{{ translation.description | escape }}">{{ translation.content }}</template>
   {% endif %}
+  {% if post.categories contains "cka" %}{% include cka-preview.html %}{% endif %}
 </section>
 {% endfor %}</div>
 <dialog id="artView" aria-labelledby="artTitle">
@@ -410,8 +413,8 @@ function displayArt(item,direction=0){
  const style=getComputedStyle(item.panel)
  for(const key of ['--paper','--text','--accent'])viewer.style.setProperty(key,style.getPropertyValue(key))
  artTitle.textContent=item.heading
- artFrame.replaceChildren(item.visual.querySelector('svg').cloneNode(true))
- for(const button of viewer.querySelectorAll('[data-step]'))button.disabled=items.length<2
+ artFrame.replaceChildren(item.visual.firstElementChild.cloneNode(true))
+ for(const button of viewer.querySelectorAll('[data-step]'))button.disabled=gallery().length<2
  if(direction&&!reduced.matches)artFrame.animate([{opacity:.15,transform:'translateX('+direction*24+'px)'},{opacity:1,transform:'none'}],{duration:285,easing:'ease-out'})
 }
 function enlarge(item){
@@ -422,9 +425,11 @@ function dismissArt(){
  if(!viewer.open)return
  transition(artFrame,artOrigin,()=>viewer.close(),'project-art')
 }
+function gallery(){return items.filter(i=>!i.visual.hidden)}
 function advanceArt(step){
- if(items.length<2)return
- displayArt(items[(items.indexOf(selectedArt)+step+items.length)%items.length],step)
+ const available=gallery()
+ if(available.length<2)return
+ displayArt(available[(available.indexOf(selectedArt)+step+available.length)%available.length],step)
 }
 viewer.onclick=e=>{
  const arrow=e.target.closest('[data-step]')
@@ -486,7 +491,17 @@ function render(){
   const visual=element(spread,'button',null,'visual')
   visual.setAttribute('aria-label',language==='en'?'Enlarge illustration for '+heading:heading+' 그림 확대')
   visual.setAttribute('aria-haspopup','dialog')
-  visual.innerHTML=artwork(n)
+  if(d.episode){
+   panel.classList.add('lab')
+   const diagram=post.querySelector('img.lab-preview')
+   if(diagram){
+    visual.append(diagram.cloneNode(true))
+    visual.setAttribute('aria-label',language==='en'?'Enlarge system diagram for '+heading:heading+' 시스템 다이어그램 확대')
+   }else{
+    visual.hidden=true
+    spread.classList.add('text-only')
+   }
+  }else visual.innerHTML=artwork(n)
   const story=element(panel,'article',null,'story')
   story.hidden=true;story.tabIndex=-1
   story.id='entry-'+items.length;read.setAttribute('aria-controls',story.id)
@@ -639,6 +654,11 @@ function showArchive(){
   const title=element(row,'strong',item.heading)
   item.rowTitle=title
   element(row,'small',d.tags)
+  const preview=item.visual.querySelector('img.lab-preview')
+  if(preview){
+   row.classList.add('with-preview')
+   row.append(preview.cloneNode(true))
+  }
   row.onclick=()=>readProject(item,true,title)
   reveal?.observe(row)
  }

@@ -23,8 +23,10 @@
   <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
   {% endif %}
   <link rel="stylesheet" href="/assets/cka/series.css">
+
+<link rel="stylesheet" href="/design.css">
 </head>
-<body class="cka-page">
+<body class="cka-page{% unless original.episode %} lab-index{% endunless %}">
   <header>
     <a class="brand" href="{{ prefix }}/">sunnie side up</a>
     <nav>
