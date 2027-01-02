@@ -166,7 +166,7 @@ function localize(){
   document.title=tr('초안함','Drafts')+' · sunnie side up'
   $('lang').textContent=tr('EN','한국어')
   $('archiveLink').href=tr('/#archive','/en/#archive')
-  document.querySelector('.brand').href=tr('/','/en/')
+  document.querySelector('header .label').href=tr('/','/en/')
   document.querySelectorAll('[data-en]').forEach(el=>{
     el.dataset.ko??=el.textContent
     el.textContent=tr(el.dataset.ko,el.dataset.en)

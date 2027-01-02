@@ -8,11 +8,11 @@ published: false
 
 ## 글자와 간격
 
-홈과 About, CKA는 공통으로 [design.css](design.css)를 마지막에 불러온다. 아래 수치는 루트 글꼴 16px 기준이다. 크기는 CSS 변수에서 바꾸고 이 표와 화면 검사를 같은 변경에 포함한다.
+홈, CKA, About, 초안함은 공통으로 [design.css](design.css)를 마지막에 불러온다. 아래 수치는 루트 글꼴 16px 기준이다. 크기는 CSS 변수에서 바꾸고 이 표와 화면 검사를 같은 변경에 포함한다.
 
 | 역할 | CSS 변수 | 크기와 사용처 |
 | --- | --- | --- |
-| 홈·CKA 블로그 이름 | `--brand-size` | Arial 700, 자간 -1.2px. 기본 22px, 720·540·385·335px 이하에서 각각 18·16·15·14px. 385px 이하에서는 일출 마크를 숨긴다. |
+| 공통 블로그 이름 | `--brand-size` | Arial 700, 자간 -1.2px. 기본 22px, 720·540·385·335px 이하에서 각각 18·16·15·14px. 385px 이하에서는 일출 마크를 숨긴다. |
 | 헤더 메뉴 | `--list-nav` | 기본 14px, 540px 이하 13px, 385px 이하 12px. 글 목록 링크 높이 최소 44px |
 | 목록 이름 | `--list-heading` | 26–36px. 홈 글 목록과 시리즈 제목 |
 | 회차 제목 | `--list-title` | 16–19px. 홈 목록, 검색 결과, CKA 목차 |
@@ -21,7 +21,22 @@ published: false
 | 회차, 날짜, 기술 | `--list-meta` | 13px |
 | 목록 간격 | `--list-space` | 16–24px. 행 상하 여백과 요소 간 거리 |
 
-홈과 CKA 목차·본문의 좌측 상단 이름은 [_includes/wordmark.html](_includes/wordmark.html)을 공유한다. 양쪽 헤더는 배경 #fff1d9, 높이 72px(720px 이하 61px)을 쓴다. 배포 후 /en/과 /en/cka/에서 일출 마크와 글자의 위치를 함께 비교한다.
+## 공통 헤더와 블로그 이름
+
+홈, CKA 목차와 본문, About, 초안함의 왼쪽 상단에는 [_includes/wordmark.html](_includes/wordmark.html)을 한 번만 삽입한다. 페이지마다 로고를 다시 그리거나 별도 글꼴을 지정하지 않는다. [design.css](design.css)의 공통 헤더 규칙과 변수를 사용하고 배포 시 스타일시트 URL에 빌드 시간을 붙인다.
+
+| 화면 너비 | 헤더 높이 · 좌우 여백 | 일출 마크 · 글자와의 간격 |
+| --- | --- | --- |
+| 721px 이상 | 72px · 6vw | 32×17px · 11px |
+| 541–720px | 61px · 5.5vw | 22×13px · 8px |
+| 386–540px | 61px · 4vw | 19×13px · 7px |
+| 385px 이하 | 61px · 4vw | 마크 숨김 |
+
+배경은 #fff1d9, 글자는 #40211e, 일출은 #ffb600과 #82bdb8을 쓴다. 제목은 한 줄, 줄 높이 1.2, 클릭 영역 높이는 최소 44px이다. 장식용 일출 마크는 스크린 리더에서 숨긴다.
+
+한국어 제목은 /로, 영문 제목은 /en/으로 연결한다. 홈에서는 페이지 상단으로 이동한다. About과 초안함에서 언어를 바꾸면 제목 링크도 즉시 바꾼다. 초안함은 두 언어 모두 /drafts.html을 사용한다.
+
+## 목록과 읽기 화면
 
 한국어는 어절을 우선해 줄을 바꾸고 긴 기술명은 화면 안에서 줄바꿈한다. 영문판도 같은 크기 범위를 쓴다. 홈은 560px, CKA 목차는 640px 이하면 그림을 텍스트 아래에 둔다. 목록 전체를 누르면 글이 열리고, 홈 스크롤 패널의 그림 버튼은 확대용이다. 키보드 초점과 ESC, 좌우 화살표, 모션 줄이기를 유지한다.
 
@@ -36,10 +51,12 @@ published: false
 
 ## 변경 확인
 
-- Jekyll 빌드 후 `python3 _scripts/check_english.py _site`와 `python3 _check_design.py _site`를 실행한다. 두 번째 검사는 양쪽 목록과 홈의 SVG 연결, 크기, 제목, 공통 CSS 누락을 검사한다.
+- Jekyll 빌드 후 `python3 _scripts/check_english.py _site`와 `python3 _check_design.py _site`를 실행한다. 두 번째 검사는 양쪽 목록과 홈의 SVG 연결, 크기, 제목, 공통 CSS 누락을 검사한다. 홈, CKA 목차·본문, About, 초안함의 제목 링크와 일출 마크가 하나씩 있는지도 확인한다.
 - 320, 390, 560, 768, 1280px에서 한국어와 영어의 메뉴, 제목 줄바꿈, 목록 순서와 그림을 대조한다. 글 열기와 접기, 확대 후 좌우 이동, 언어 전환, 이미지 없는 일반 글도 확인한다.
-- 배포 후 [홈](https://ssu-log.github.io/#archive), [목차](https://ssu-log.github.io/cka/), [영문 목차](https://ssu-log.github.io/en/cka/)를 확인한다.
+- 배포 후 [홈](https://ssu-log.github.io/#archive), [목차](https://ssu-log.github.io/cka/), [영문 목차](https://ssu-log.github.io/en/cka/), [About](https://ssu-log.github.io/about.html), [영문 About](https://ssu-log.github.io/en/about.html), [초안함](https://ssu-log.github.io/drafts.html)에서 제목 위치와 언어별 이동 경로를 대조한다.
 
 ## 초안함
 
-하단 초안함은 목록과 같은 글자 크기 변수를 사용한다. 입력란은 최소 16px, 버튼은 최소 높이 44px이다. 자동 저장 실패와 영구 삭제 경고를 구분한다. 제목, 태그, 본문은 텍스트로만 표시하고 번역 서비스나 분석 도구로 보내지 않는다. 변경 시 새로고침, 검색, 휴지통 복원, Markdown 왕복, JSON 사본 복원과 저장 실패를 확인한다.
+초안함 페이지는 공개되어 있다. 초안 내용은 해당 브라우저 프로필의 localStorage에 보관하며 계정 인증은 없다. 같은 프로필을 쓰는 사람은 초안을 읽을 수 있다.
+
+초안함은 목록과 같은 글자 크기 변수를 사용한다. 입력란은 최소 16px, 버튼은 최소 높이 44px이다. 자동 저장 실패와 영구 삭제 경고를 구분한다. 제목, 태그, 본문은 텍스트로만 표시하고 번역 서비스나 분석 도구로 보내지 않는다. 변경 시 새로고침, 검색, 휴지통 복원, Markdown 왕복, JSON 사본 복원과 저장 실패를 확인한다.
