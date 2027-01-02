@@ -5,8 +5,8 @@
 <link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
 <link rel="stylesheet" href="/assets/cka/series.css">
 <style>
-*{box-sizing:border-box}body{--bg:#f8f7f3;--ink:#20201f;--tone:#686762;--line:#d8d6cf;--hit:#bf401e;--bright:#ff5925;background:var(--bg);color:var(--ink);font:16px Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;letter-spacing:-.035em}button,input,a{font:inherit;color:inherit;border:none;background:none;padding:0;letter-spacing:inherit;text-decoration:none}button,a{cursor:pointer}button:hover,a:hover{color:var(--hit)}h1,h2,p{margin:0}main,header{width:min(1120px,89%);margin:auto}header,nav,.bar,.label,.links,.row,footer{display:flex;align-items:center}header,.bar,footer,.row{justify-content:space-between}
-header{height:80px;border-bottom:1px solid var(--ink)}.label{gap:11px;font-size:22px;letter-spacing:-1.2px;font-weight:bold}.mark{width:32px;height:17px;border-radius:36px 36px 0 0;background:var(--bright);position:relative}.mark:after{left:0;content:'';width:100%;height:2px;position:absolute;top:20px;background:var(--ink)}.links{gap:28px;font-size:15px}.links button{display:flex}.links svg{width:21px;height:21px}
+*{box-sizing:border-box}body{--bg:#f8f7f3;--ink:#20201f;--tone:#686762;--line:#d8d6cf;--hit:#bf401e;--bright:#ff5925;background:var(--bg);color:var(--ink);font:16px Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;letter-spacing:-.035em}button,input,a{font:inherit;color:inherit;border:none;background:none;padding:0;letter-spacing:inherit;text-decoration:none}button,a{cursor:pointer}button:hover,a:hover{color:var(--hit)}h1,h2,p{margin:0}main,header{width:min(1120px,89%);margin:auto}header,nav,.bar,.links,.row,footer{display:flex;align-items:center}header,.bar,footer,.row{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--ink)}.links{gap:28px;font-size:15px}.links button{display:flex}.links svg{width:21px;height:21px}
 .hero{display:grid;grid-template-columns:50% 50%;align-items:center;min-height:340px;margin:36px 0 46px}.graphic{width:100%;display:block;overflow:hidden}.graphic svg{display:block;width:100%;height:auto}.intro{position:relative;z-index:1}.intro h1{font:normal clamp(80px,9.4vw,126px)/.81 'Times New Roman',serif;letter-spacing:-.075em}.intro i{display:block;font-weight:normal}.intro p{margin:32px 0 0;font-size:17px;color:var(--tone);line-height:1.65;word-break:keep-all}.eyebrow,time,.tag,.key{font:13px 'Courier New',monospace;letter-spacing:.035em}.eyebrow{text-transform:uppercase;margin-bottom:25px;display:none}
 .bar{border-bottom:1.5px solid var(--ink);padding-bottom:17px}.bar strong{font:normal 30px Georgia,serif;letter-spacing:-.055em}
 .row{display:grid;grid-template-columns:14% 1fr 23%;width:100%;text-align:left;gap:12px 0;border-bottom:1px solid var(--line);padding:26px 0}.row time{color:var(--tone);font-size:14px;grid-row:1/3;align-self:start;margin-top:6px}.row h2{font-size:23px;letter-spacing:-.055em;font-weight:650;word-break:keep-all}.row p{font-size:15px;color:var(--tone);line-height:1.65;grid-area:2/2}.row .tag{grid-area:1/3/3/4;text-align:right;color:var(--tone);line-height:1.65;padding-left:15px;letter-spacing:0}.key{color:var(--hit);font-weight:bold;display:block;margin-bottom:8px}.row:hover h2{color:var(--hit)}footer{color:var(--tone);font-size:14px;margin:56px 0 42px}
@@ -23,14 +23,14 @@ article img{max-width:100%}article a{text-decoration:underline}article{overflow-
 #info,#warning{color:var(--hit)}.sample{font-size:13px;color:var(--hit);margin-left:10px;font-weight:400}
 @media(max-width:900px){.hero{min-height:260px}.intro p{font-size:15px}.row{grid-template-columns:17% 1fr 22%}.row h2{font-size:20px}}
 @media(max-width:680px){
-header{height:68px}.label{font-size:19px;gap:8px}.mark{width:25px;height:14px}.mark:after{top:17px}.links{gap:16px;font-size:14px}
+header{height:68px}.links{gap:16px;font-size:14px}
 .hero{display:block;min-height:0;margin:30px 0}.intro h1{font-size:clamp(62px,16vw,90px)}.intro p{margin-top:20px;font-size:15px}
 .graphic{margin-top:21px;max-height:51vw}.graphic svg{margin-top:-6%}.bar strong{font-size:25px}
 .row{display:flex;flex-direction:column;align-items:flex-start;position:relative;padding:22px 0;gap:10px}.row time{position:absolute;right:0;top:22px;font-size:12px;margin:0}
 .row .tag{order:-1;text-align:left;padding:0 90px 0 0;font-size:12px;min-height:18px}.row p{font-size:14px}
 dialog{padding:20px}article h1{font-size:24px}.tools{gap:13px}.primary{padding:9px 12px}
 }
-@media(max-width:420px){.links{gap:12px}.label{font-size:17px}.mark{width:20px}.primary{padding:8px 11px}}
+@media(max-width:420px){.links{gap:12px}.primary{padding:8px 11px}}
 :root{--head:72px;--pad:6vw}
 html{scroll-padding-top:var(--head)}
 body{background:#f5f3ed;--bg:#f5f3ed;--ink:#1c1c1b;--bright:#ff5222}
@@ -38,7 +38,7 @@ main,header{width:100%}
 header{height:var(--head);padding:0 var(--pad);background:var(--bg);position:sticky;z-index:20;top:0;border-color:#15151520}
 header:after{content:"";position:absolute;bottom:-1px;left:0;right:0;background:var(--bright);height:2px;transform-origin:left;transform:scaleX(var(--progress,0))}
 .links{gap:clamp(14px,2.4vw,42px)}
-.mark:after{left:0}
+
 body:has(dialog[open]){overflow:hidden}
 dialog{overscroll-behavior:contain}
 .scene{height:calc(100svh - var(--head));min-height:470px;position:relative}
@@ -110,7 +110,7 @@ footer div{display:flex;gap:24px;align-items:center}
 }
 @media(max-width:900px){.intro h1{font-size:min(15vw,22vh)}.links{gap:18px}.intro p{max-width:35vw}.world{height:85%}}
 @media(max-width:720px){
- :root{--head:61px;--pad:5.5vw}.label{font-size:18px;gap:8px}.mark{width:22px;height:13px}.mark:after{top:16px}
+ :root{--head:61px;--pad:5.5vw}
  .links{gap:15px;font-size:14px}.links svg{width:19px;height:19px}.links>a:not(#about){display:none}
  .hero{align-items:start}.intro{padding-top:5svh;margin:0}.intro h1{font-size:min(25vw,13.4svh)}
  .intro p{max-width:87vw;font-size:15px;margin-top:3.5svh}
@@ -122,7 +122,7 @@ footer div{display:flex;gap:24px;align-items:center}
  .visual{width:min(78vw,39svh);margin:0 auto}.story{font-size:17px;padding:28px 0 64px}.story h2{font-size:23px}
  dialog{padding:20px}.tools{gap:12px}.primary{padding:9px 12px}footer{gap:18px}footer div{gap:14px}
 }
-@media(max-width:380px){.links{gap:11px;font-size:13px}.label{font-size:16px}.intro p{font-size:14px}}
+@media(max-width:380px){.links{gap:11px;font-size:13px}.intro p{font-size:14px}}
 @media(max-height:660px) and (max-width:720px){.intro{padding-top:3svh}.intro h1{font-size:min(20vw,11svh)}.intro p{margin-top:19px}.world{height:51%}}
 @media(prefers-reduced-motion:reduce){header:after{display:none}}
 .hero,.graphic,.graphic svg{margin:0;max-height:none;aspect-ratio:auto}
@@ -189,14 +189,14 @@ footer{border-top:1px solid #243b3b40}
  #archive{padding-top:56px;padding-bottom:30px;min-height:auto}
  #archive .credits{margin-top:65px}
 }
-@media(max-width:375px){.links{gap:10px;font-size:12px}.label{font-size:16px;gap:6px}.label .mark{width:18px}}
-@media(max-width:450px){header .links{gap:13px;font-size:13px}header .label{font-size:16px;gap:7px}header .mark{width:19px}#archive{min-height:calc(100svh - var(--head) - 102px)}}
-@media(max-width:365px){header .links{gap:8px;font-size:12px}header .label{font-size:15px}header .mark{display:none}}
+@media(max-width:375px){.links{gap:10px;font-size:12px}}
+@media(max-width:450px){header .links{gap:13px;font-size:13px}#archive{min-height:calc(100svh - var(--head) - 102px)}}
+@media(max-width:365px){header .links{gap:8px;font-size:12px}}
 
 body{--bg:#fffaf2;--ink:#40211e;--hit:#a23522;--bright:#ff542d}
 header{background:#fff1d9;color:var(--ink);border:0}
-header .mark{background:#ffb600}
-header .mark:after{background:#82bdb8}
+
+
 .hero,.hero .graphic{background:#fff1d9;color:var(--ink)}
 .hero .graphic:after{display:none}
 .hero .graphic svg{display:block;width:100%;height:100%;overflow:visible}
@@ -281,27 +281,27 @@ header #language:hover{background:#40211e;color:#fff1d9}
 @media(max-width:540px){
  header{padding-inline:4vw}
  header nav,header .links{gap:11px;font-size:13px}
- header .brand,header .label{font-size:16px;white-space:nowrap}
+ 
  header #language{padding:0 7px;font-size:11px;min-width:35px}
  header .links{gap:8px}
  header #find svg{width:17px}
 }
 @media(max-width:385px){
- header .mark,header .brand:before{display:none}
+
  header nav,header .links{gap:9px;font-size:12px}
- header .brand,header .label{font-size:15px}
+ 
 }
 @media(max-width:365px){header #find{display:none}}
-@media(max-width:335px){header nav,header .links{gap:7px}header .brand,header .label{font-size:14px}}
+@media(max-width:335px){header nav,header .links{gap:7px}}
 #translationStatus{position:fixed;z-index:25;bottom:max(100px,env(safe-area-inset-bottom));right:4vw;max-width:90vw;background:#fffaf2;color:#40211e;box-shadow:0 3px 20px #193a4026;border-radius:16px;font:14px/1.45 Arial,sans-serif;padding:10px 16px}
 #translationStatus button{text-decoration:underline;font-weight:bold;padding:5px}
 .story{word-break:keep-all;overflow-wrap:anywhere}
 .story>div>h2{margin-top:2.5em}
 .story>div>p{margin:1.15em 0}
 </style>
-<link rel="stylesheet" href="/design.css">
+<link rel="stylesheet" href="/design.css?v={{ site.time | date: '%s' }}">
 </head><body>
-<header><button class="label"><span class="mark"></span>sunnie side up</button><nav class="links"><button id="index">Projects</button><button id="articles">Articles</button><a id="about" href="/about.html" data-local>About</a><a href="https://github.com/sun912" target="_blank" rel="noopener">GitHub</a><button id="find" aria-label="검색"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button><button type="button" id="language" aria-label="Switch to English">EN</button></nav></header>
+<header>{% include wordmark.html %}<nav class="links"><button id="index">Projects</button><button id="articles">Articles</button><a id="about" href="/about.html" data-local>About</a><a href="https://github.com/sun912" target="_blank" rel="noopener">GitHub</a><button id="find" aria-label="검색"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button><button type="button" id="language" aria-label="Switch to English">EN</button></nav></header>
 <main>
 <div class="scene"><div class="hero"><h1>sunnie side up</h1>
 <button class="jump" aria-controls="projects" aria-label="프로젝트 보기"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span></button>
@@ -547,7 +547,12 @@ $('#exit').onclick=()=>directory.close()
 directory.onclick=e=>{if(e.target===directory){const r=directory.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)directory.close()}}
 $('#sort').onclick=()=>{old=!old;$('#sort').textContent=old?tr('오래된순'):tr('최신순');render()}
 q.oninput=results
-$('.label').onclick=$('#top').onclick=()=>scrollTo({top:0,behavior:behavior()})
+$('#top').onclick=()=>scrollTo({top:0,behavior:behavior()})
+$('header .label').onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  $('#top').onclick()
+}
 jump.onclick=()=>go(list)
 const head=$('header')
 let height,run,activeMotion

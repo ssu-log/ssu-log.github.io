@@ -24,11 +24,11 @@
   {% endif %}
   <link rel="stylesheet" href="/assets/cka/series.css">
 
-<link rel="stylesheet" href="/design.css">
+<link rel="stylesheet" href="/design.css?v={{ site.time | date: '%s' }}">
 </head>
 <body class="cka-page{% unless original.episode %} lab-index{% endunless %}">
   <header>
-    <a class="brand" href="{{ prefix }}/">sunnie side up</a>
+    {% include wordmark.html %}
     <nav>
       <a href="{{ prefix }}/#archive">{% if prefix == '/en' %}Articles{% else %}글 목록{% endif %}</a>
       {% if prefix == '/en' %}
