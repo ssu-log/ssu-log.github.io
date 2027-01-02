@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288" width="480" height="288" role="img">
+<title>client in d03-front reaches api in d03-back by IP. The short name fails.</title>
+<style>
+text{font:600 19px Arial,sans-serif;text-anchor:middle;fill:#173f42}
+.key{font:16px monospace;letter-spacing:.3px;fill:#476867}
+.note{font:600 17px monospace;fill:#a33c21}
+.light{fill:#fffaf0}
+.flow,.blocked{stroke:#28716c;stroke-width:2.5;fill:none;stroke-linejoin:round}
+.blocked{stroke:#bc512c;stroke-dasharray:6 5}
+</style>
+<rect width="480" height="288" rx="20" fill="#fff9ed"/>
+<rect x="1" y="1" width="478" height="286" rx="19" stroke="#204c4926" fill="none"/>
+<circle cx="26" cy="26" r="7" fill="#ffb600"/>
+<text x="43" y="32" class="key" style="text-anchor:start">d03-front / d03-back</text>
+<path d="M20 50H460" stroke="#234e4933"/>
+<text x="81" y="91" class="key">d03-front</text>
+<text x="395" y="91" class="key">d03-back</text>
+<rect x="22" y="109" width="118" height="52" rx="26" fill="#ffdb83"/>
+<text x="81" y="141" class="">client</text>
+<rect x="330" y="109" width="130" height="52" rx="10" fill="#194b4d"/>
+<text x="395" y="141" class="light">api :80</text>
+<path class="flow" d="M140 135H327m-8-6 8 6-8 6"/>
+<text x="235" y="116">IP · 200 OK</text>
+<path class="flow" d="M81 161V226H166m-8-6 8 6-8 6"/>
+<text x="128" y="204" class="key">api</text>
+<rect x="170" y="200" width="130" height="52" rx="10" fill="#c7e7de"/>
+<text x="235" y="232" class="">CoreDNS</text>
+<path class="blocked" d="M300 226H323"/>
+<path stroke="#b43f23" stroke-width="3" d="M324 219l14 14m-14 0 14-14"/>
+<text x="399" y="232" class="note">NXDOMAIN</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288" width="480" height="288" role="img">
+<title>api selects version 2. No Pod matches v2, v2 or v1.</title>
+<style>
+text{font:600 19px Arial,sans-serif;text-anchor:middle;fill:#173f42}
+.key{font:16px monospace;letter-spacing:.3px;fill:#476867}
+.note{font:600 17px monospace;fill:#a33c21}
+.light{fill:#fffaf0}
+.flow,.blocked{stroke:#28716c;stroke-width:2.5;fill:none;stroke-linejoin:round}
+.blocked{stroke:#bc512c;stroke-dasharray:6 5}
+</style>
+<rect width="480" height="288" rx="20" fill="#fff9ed"/>
+<rect x="1" y="1" width="478" height="286" rx="19" stroke="#204c4926" fill="none"/>
+<circle cx="26" cy="26" r="7" fill="#ffb600"/>
+<text x="43" y="32" class="key" style="text-anchor:start">cka-d02 / selector</text>
+<path d="M20 50H460" stroke="#234e4933"/>
+<rect x="20" y="133" width="102" height="52" rx="26" fill="#ffdb83"/>
+<text x="71" y="165" class="">client</text>
+<path class="flow" d="M122 159H171m-8-6 8 6-8 6"/>
+<rect x="174" y="133" width="106" height="52" rx="10" fill="#194b4d"/>
+<text x="227" y="165" class="light">api :80</text>
+<text x="227" y="114" class="note">version=2</text>
+<path class="blocked" d="M280 159H306M326 159H350M330 159V94H350M330 159V224H350"/>
+<path stroke="#b43f23" stroke-width="3" stroke-linecap="round" d="M309 152l14 14m-14 0 14-14"/>
+<rect x="350" y="71" width="110" height="46" rx="10" fill="#c7e7de"/>
+<text x="405" y="100" class="">Pod · v2</text>
+<rect x="350" y="136" width="110" height="46" rx="10" fill="#c7e7de"/>
+<text x="405" y="165" class="">Pod · v2</text>
+<rect x="350" y="201" width="110" height="46" rx="10" fill="#e8e6dc"/>
+<text x="405" y="230" class="">Pod · v1</text>
+<text x="20" y="264" style="text-anchor:start" class="note">0 endpoints</text>
+</svg>

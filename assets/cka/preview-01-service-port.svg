@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288" width="480" height="288" role="img">
+<title>web:80 forwards to port 8080, but both Pods listen on 80</title>
+<style>
+text{font:600 19px Arial,sans-serif;text-anchor:middle;fill:#173f42}
+.key{font:16px monospace;letter-spacing:.3px;fill:#476867}
+.note{font:600 17px monospace;fill:#a33c21}
+.light{fill:#fffaf0}
+.flow,.blocked{stroke:#28716c;stroke-width:2.5;fill:none;stroke-linejoin:round}
+.blocked{stroke:#bc512c;stroke-dasharray:6 5}
+</style>
+<rect width="480" height="288" rx="20" fill="#fff9ed"/>
+<rect x="1" y="1" width="478" height="286" rx="19" stroke="#204c4926" fill="none"/>
+<circle cx="26" cy="26" r="7" fill="#ffb600"/>
+<text x="43" y="32" class="key" style="text-anchor:start">cka-d01 / targetPort</text>
+<path d="M20 50H460" stroke="#234e4933"/>
+<rect x="20" y="133" width="102" height="52" rx="26" fill="#ffdb83"/>
+<text x="71" y="165" class="">client</text>
+<path class="flow" d="M122 159H171m-8-6 8 6-8 6"/>
+<rect x="174" y="133" width="106" height="52" rx="10" fill="#194b4d"/>
+<text x="227" y="165" class="light">web :80</text>
+<path class="blocked" d="M280 159H306M316 149V106H350M316 169V213H350"/>
+<path stroke="#b43f23" stroke-width="3" stroke-linecap="round" d="M309 152l14 14m-14 0 14-14"/>
+<rect x="350" y="81" width="110" height="50" rx="10" fill="#c7e7de"/>
+<text x="405" y="112" class="">Pod :80</text>
+<rect x="350" y="188" width="110" height="50" rx="10" fill="#c7e7de"/>
+<text x="405" y="219" class="">Pod :80</text>
+<text class="note" x="274" y="111">:8080</text>
+<text x="20" y="264" style="text-anchor:start" class="note">Connection refused</text>
+</svg>
