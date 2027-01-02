@@ -1,0 +1,85 @@
+/* sunnie side up · list components. See DESIGN.md. */
+:root {
+  --list-nav: .875rem;
+  --list-heading: clamp(1.625rem, 3.2vw, 2.25rem);
+  --list-title: clamp(1rem, 1.4vw, 1.1875rem);
+  --lab-heading: clamp(1.5rem, 3vw, 2.5rem);
+  --list-copy: .9375rem;
+  --list-meta: .8125rem;
+  --list-space: clamp(1rem, 2vw, 1.5rem);
+  --lab-paper: #fff9ed;
+  --lab-ink: #194b4d;
+  --lab-muted: #476867;
+  --lab-focus: #a33c21;
+}
+@media (max-width: 540px) { :root { --list-nav: .8125rem } }
+@media (max-width: 385px) { :root { --list-nav: .75rem } }
+
+body header nav, body header nav.links, .cka-page header nav { font-size: var(--list-nav) }
+header #articles, header a[href$="#archive"] { display:inline-flex; align-items:center; min-height:44px }
+#archiveTitle { letter-spacing:-.04em; font-weight:500 }
+#archive .archivehead { align-items:center; padding-bottom:.75rem }
+#archive .archive-actions > *, #archive .cka-link { font-size: .875rem }
+#archive .entry { padding:var(--list-space) 0; letter-spacing:normal }
+#archive .entry strong { letter-spacing:-.025em; line-height:1.45; word-break:keep-all }
+#archive .entry small, #archive .entry time { font-size:var(--list-meta) }
+.lab-preview { display:block; width:100%; height:auto; aspect-ratio:5/3; border-radius:4% / 6.67%; background:var(--lab-paper) }
+#archive .with-preview {
+  display:grid; grid-template-columns: 8rem minmax(0,1fr) clamp(11rem,19vw,15rem);
+  grid-template-areas:"date title image" "date tags image"; gap:.4rem 1rem;
+}
+.with-preview time {grid-area:date}
+.with-preview strong {grid-area:title; align-self:end}
+#archive .with-preview small {grid-area:tags; max-width:none; text-align:left; align-self:start}
+.with-preview img {grid-area:image}
+@media (max-width:900px) {
+  #archive .with-preview {
+    grid-template-columns:minmax(0,1fr) 34%;
+    grid-template-areas:"date image" "title image" "tags image"; align-content:center;
+  }
+  .with-preview time {align-self:end}
+  .with-preview strong {align-self:center}
+}
+@media (max-width:560px) {
+  #archive .with-preview {grid-template-columns:1fr; grid-template-areas:"date" "title" "tags" "image"}
+  .with-preview img {max-width:22rem; margin:.5rem auto 0}
+}
+
+/* Scroll panels and the keyboard/touch image viewer */
+.panel.lab .copy h2 {
+  font-size:var(--lab-heading); line-height:1.28; letter-spacing:-.035em;
+  margin:1rem 0; text-wrap:balance;
+}
+.panel.lab .copy p {font-size:1rem; line-height:1.7}
+.panel.lab :is(.meta,.topics) {font-size:var(--list-meta); gap:.5rem 1rem}
+.panel.lab .visual {aspect-ratio:5/3; max-width:min(36rem,92svh)}
+.panel.lab .visual[hidden] {display:none}
+.panel.lab .visual::after {color:var(--lab-ink); bottom:2px; right:8px; font-size:18px}
+.panel.lab .text-only {display:grid; grid-template-columns:minmax(0,40rem); justify-content:center}
+#artView .lab-preview {max-height:72svh; object-fit:contain}
+@media (max-width:720px) {
+  .panel.lab .visual {width:min(100%,26rem)}
+  .panel.lab .copy p {font-size:var(--list-copy)}
+}
+
+/* Series index only. Preserve reading sizes on article pages. */
+.lab-index main {width:min(88%,62rem); margin-block:clamp(2rem,5vw,4rem)}
+.lab-index main > h1 {font-size:var(--list-heading); margin:0 0 .75rem}
+.lab-index main > p, .lab-index .episodes p {
+  color:var(--lab-muted); font-size:var(--list-copy); line-height:1.7; margin:0; max-width:46rem;
+}
+.lab-index .episodes {margin-top:2rem}
+.lab-index .episodes a {
+  display:flex; align-items:center; justify-content:space-between; gap:var(--list-space);
+  padding:var(--list-space) 0; text-decoration:none;
+}
+.lab-index .episodes a:is(:hover,:focus-visible) h2 {text-decoration:underline; text-underline-offset:.22em}
+.lab-index .episodes a:focus-visible {outline:2px solid var(--lab-focus); outline-offset:4px}
+.lab-index .byline {display:flex; align-items:center; gap:1rem; color:var(--lab-focus)}
+.lab-index .byline, .lab-index time {font-size:var(--list-meta); line-height:1.5}
+.lab-index .episodes h2 {font-size:var(--list-title); line-height:1.45; letter-spacing:-.025em; margin:.5rem 0}
+.lab-index .lab-preview {width:32%; max-width:17.5rem; flex:none}
+@media (max-width:640px) {
+  .lab-index .episodes a {flex-direction:column; align-items:stretch}
+  .lab-index .lab-preview {width:100%; max-width:23rem; margin:auto}
+}

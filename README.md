@@ -53,3 +53,7 @@ python3 _scripts/check_english.py _site
 새 글은 `_posts/YYYY-MM-DD-cka-주제.md`에 작성한다. [1편](_posts/2026-12-28-cka-service-port.md)처럼 `layout: cka`, `categories: [cka]`, 정수 `episode`, 고유한 `permalink`, 제목과 요약을 지정한다. 글 목록의 카테고리 링크와 [시리즈 목차](https://ssu-log.github.io/cka/)는 공개된 글을 자동으로 반영한다. 목차는 회차 순으로 정렬된다.
 
 본문은 문제 상황과 시스템 다이어그램, 분석 과정, 원인, 해결 방법 순서로 쓴다. 명령 출력은 실습에서 확인한 값과 예시를 구분한다. 마지막에는 처음 실패한 요청으로 재검증하고 유지해야 할 조건도 대조한다. 그림과 재현 파일은 `assets/cka/`에 두고 홈과 고유 주소 양쪽에서 읽히도록 루트 기준 경로를 쓴다.
+
+## 디자인 시스템
+
+[디자인 시스템과 CKA 썸네일 작성법](DESIGN.md)에서 글자 크기, 공통 색상, 새 회차의 그림 연결 규칙과 검증 절차를 관리합니다. Jekyll 빌드 후 `python3 _check_design.py _site`를 실행하세요.
