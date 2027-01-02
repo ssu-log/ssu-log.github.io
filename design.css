@@ -83,3 +83,24 @@ header #articles, header a[href$="#archive"] { display:inline-flex; align-items:
   .lab-index .episodes a {flex-direction:column; align-items:stretch}
   .lab-index .lab-preview {width:100%; max-width:23rem; margin:auto}
 }
+
+/* Home and CKA wordmark */
+:root { --brand-size:22px; --brand-gap:11px; --sun-width:32px; --sun-height:17px }
+@media (max-width:720px) { :root { --brand-size:18px; --brand-gap:8px; --sun-width:22px; --sun-height:13px } }
+@media (max-width:540px) { :root { --brand-size:16px; --brand-gap:7px; --sun-width:19px } }
+@media (max-width:385px) { :root { --brand-size:15px } }
+@media (max-width:335px) { :root { --brand-size:14px } }
+body header .label, .cka-page header .brand {
+  display:inline-flex; align-items:center; gap:var(--brand-gap); white-space:nowrap;
+  font:700 var(--brand-size)/1.2 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  letter-spacing:-1.2px; color:#40211e;
+}
+body header .label .mark, .cka-page header .brand::before {
+  content:""; display:block; width:var(--sun-width); height:var(--sun-height);
+  border-radius:36px 36px 0 0; background:#ffb600;
+  box-shadow:0 3px #fff1d9,0 5px #82bdb8;
+}
+body header .label .mark::after { display:none }
+@media (max-width:385px) {
+  body header .label .mark, .cka-page header .brand::before { display:none }
+}

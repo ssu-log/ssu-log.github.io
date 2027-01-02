@@ -40,3 +40,12 @@ for prefix in ('', 'en/'):
         if svg.get('viewBox') != '0 0 480 288' or not svg.findtext('{*}title'):
             sys.exit(f'Check viewBox and title in {url}')
     print(f'Checked {len(expected)} diagrams on /{prefix} and /{prefix}cka/')
+
+css = (site / 'design.css').read_text()
+if any(x not in css for x in ('var(--brand-size)', 'header .label', 'header .brand')):
+    sys.exit('Check the shared home and CKA wordmark')
+for name in ('01-service.svg', '02-selector.svg', '03-dns.html'):
+    diagram = (site / 'assets/cka' / name).read_text()
+    required = ['client', 'svc', 'pod'] + (['dns'] if name.endswith('.html') else ['fail'])
+    if any(f'id="{icon}"' not in diagram for icon in required):
+        sys.exit(f'Check inline system icons in {name}')
