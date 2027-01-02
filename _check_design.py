@@ -60,6 +60,38 @@ class Listing(HTMLParser):
             self.links.append(a['href'])
 
 
+def check_preview(url):
+    svg = ElementTree.parse(site / url.lstrip('/')).getroot()
+    if svg.get('viewBox') != '0 0 480 288' or not svg.findtext('{*}title', '').strip():
+        sys.exit(f'Check viewBox and title in {url}')
+
+    href = '{http://www.w3.org/1999/xlink}href'
+    defs = svg.find('{*}defs')
+    sheet = svg.find('.//{*}image[@id="models"]')
+    if defs is None or sheet is None or not sheet.get(href, '').startswith('data:image/webp;base64,UklGR'):
+        sys.exit(f'Check embedded 3D icons in {url}')
+
+    ids = {node.get('id') for node in svg.iter() if node.get('id')}
+    for use in svg.iterfind('.//{*}use'):
+        ref = use.get(href, '')
+        if not ref.startswith('#') or ref[1:] not in ids:
+            sys.exit(f'Unknown diagram element {ref} in {url}')
+
+    # Every file contains the whole sheet in <defs>. Count only instances in the scene.
+    models = {'#' + group.get('id') for group in defs.findall('{*}g[@id]')
+              if any(use.get(href) == '#models' for use in group.iterfind('.//{*}use'))}
+    svg.remove(defs)
+    instances = {use.get(href) for use in svg.iterfind('.//{*}use')}
+    if not instances.intersection(models):
+        sys.exit(f'No 3D node placed in {url}')
+
+    has_fault = any('fault' in path.get('class', '').split() for path in svg.iterfind('.//{*}path'))
+    has_error = any('err' in text.get('class', '').split() and ''.join(text.itertext()).strip()
+                    for text in svg.iterfind('.//{*}text'))
+    if has_fault and ('#fail' not in instances or not has_error):
+        sys.exit(f'Add a failure marker and error label to the failed path in {url}')
+
+
 for asset in ('design.css', 'assets/cka/series.css', 'assets/covers/network.avif', 'assets/sun.svg',
               'assets/fonts/font.css', 'assets/fonts/OFL.txt'):
     if not (site / asset).is_file():
@@ -80,7 +112,8 @@ for prefix in ('', 'en/'):
             sys.exit(f'Check shared wordmark for /{prefix}')
     if not home.headlines or home.feature_url != home.headlines[0]:
         sys.exit(f'Check featured article on /{prefix}')
-    if not home.covers or not all(len(article.covers) == 1 for article in articles):
+    featured = [c for c in home.covers if 'cover-feature' in c.split()]
+    if len(featured) != 1 or not all(len(article.covers) == 1 for article in articles):
         sys.exit(f'Check featured and article covers on /{prefix}')
     if '/assets/home.js' not in home.scripts or '/assets/cka/topics.js' not in listing.scripts:
         sys.exit(f'Check home and topic scripts on /{prefix}')
@@ -93,7 +126,7 @@ for prefix in ('', 'en/'):
     if len(set(home.headlines)) != len(home.headlines):
         sys.exit(f'Duplicate articles on /{prefix}')
     expected = ['/assets/cka/preview-' + Path(url).name + '.svg' for url in listing.links]
-    if not expected or expected != listing.images or sorted(expected) != sorted(home.images):
+    if not expected or expected != listing.images or expected != home.images:
         sys.exit(f'Check {prefix}cka previews. Expected {expected}, got {listing.images}, home {home.images}')
     ordered = ['/assets/cka/preview-' + Path(url).name + '.svg'
                for url in home.headlines if url in listing.links]
@@ -102,17 +135,7 @@ for prefix in ('', 'en/'):
     for article, url in zip(articles, expected):
         if article.cover_images != [url]:
             sys.exit(f'Check the cover on the article using {url}')
-        svg = ElementTree.parse(site / url.lstrip('/')).getroot()
-        if svg.get('viewBox') != '0 0 480 288' or not svg.findtext('{*}title'):
-            sys.exit(f'Check viewBox and title in {url}')
-        sheet = svg.find('.//{*}image[@id="models"]')
-        href = '{http://www.w3.org/1999/xlink}href'
-        if sheet is None or not sheet.get(href, '').startswith('data:image/webp;base64,UklGR'):
-            sys.exit(f'Check embedded 3D icons in {url}')
-        ids = {node.get('id') for node in svg.iter()}
-        for use in svg.iterfind('.//{*}use'):
-            if use.get(href, '').lstrip('#') not in ids:
-                sys.exit(f'Unknown diagram element {use.get(href)} in {url}')
+        check_preview(url)
     print(f'Checked {len(expected)} 3D diagrams on /{prefix} and /{prefix}cka/')
 
 if Listing('drafts.html').wordmarks != ['/']:
