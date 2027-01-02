@@ -9,9 +9,12 @@
   {% endif %}
   {% if entry %}
   <li><a href="{{ entry.url | relative_url }}">
+    <div class="episode-copy">
     <div class="byline">{% if page.lang == 'en' %}Part {{ post.episode }}{% else %}{{ post.episode }}편{% endif %} <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
     <h2>{{ entry.title | escape }}</h2>
     <p>{{ entry.description | escape }}</p>
+    </div>
+    {% include cka-preview.html %}
   </a></li>
   {% endif %}
   {% endfor %}

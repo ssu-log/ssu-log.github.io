@@ -1,0 +1,7 @@
+{% assign preview_key = post.url | split: '/' | last %}
+{% assign preview_path = preview_key | prepend: '/assets/cka/preview-' | append: '.svg' %}
+{% assign preview = site.static_files | where: 'path', preview_path | first %}
+{% if preview %}
+<img class="lab-preview" width="480" height="288" loading="lazy" decoding="async"
+     src="{{ preview_path | relative_url }}" alt="">
+{% endif %}
