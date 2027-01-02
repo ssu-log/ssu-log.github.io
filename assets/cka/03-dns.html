@@ -6,42 +6,41 @@
 <title>CKA 03 · Service DNS</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#fffaee;--dim:#b5d5d1;--panel:#103136;--card:#1b4246;--yes:#9af2ce;--no:#ffb58d;--accent:var(--yes)}
-body{margin:0;background:var(--panel);color:var(--ink);font:16px/1.32 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:600px;margin:auto;padding:14px clamp(9px,3vw,20px) 12px}
-header,.strip,.node,.controls,.tabs{display:flex;align-items:center;justify-content:space-between;gap:6px}
-header{font-size:13px;color:var(--dim);margin-bottom:11px}
-header b{letter-spacing:.14em}
-button{cursor:pointer;touch-action:manipulation;border:1px solid #517477;border-radius:10px;background:#173c40;color:inherit;font:600 14px system-ui;padding:0 6px;min-height:42px;flex:1}
-button:focus-visible{outline:3px solid #ffc46a;outline-offset:2px}
-button[aria-pressed=true]{color:#103136;background:#ffebc7;border-color:#ffebc7}
+:root{--ink:#193f48;--dim:#476867;--yes:#12675e;--no:#a33c21;--accent:var(--yes);--paper:#fff9ed}
+body{margin:0;background:radial-gradient(#194b4d22 1px,transparent 1px) 0 0/16px 16px,var(--paper);color:var(--ink);font:15px/1.3 Arial,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:600px;margin:auto;padding:14px clamp(8px,3vw,20px)}
+header,.strip,.node,.controls,.tabs,.dns{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header,.strip,.controls span{font-size:13px;color:var(--dim)}
+header{margin-bottom:10px}header b{letter-spacing:.12em}
+button{cursor:pointer;touch-action:manipulation;border:1px solid #73958f;border-radius:10px;background:var(--paper);color:inherit;font:600 14px system-ui;padding:0 3px;min-height:44px;flex:1}
+button:focus-visible{outline:3px solid #c34825;outline-offset:1px}
+button[aria-pressed=true],#next{color:var(--paper);background:#194b4d;border-color:#194b4d}
 button[disabled]{opacity:.45;cursor:default}
-button:hover:enabled{border-color:#ffecce}
+button:hover:enabled{box-shadow:inset 0 0 0 2px #ffdb83}
 code,.mono{font:14px/1.32 ui-monospace,Menlo,Consolas,monospace}
-.url{display:block;text-align:center;padding:11px 0;color:var(--accent);white-space:nowrap;font-size:clamp(12px,3.8vw,15px)}
-.node,.dns{background:var(--card);border-radius:10px;border:1px solid #537376;padding:9px 12px;position:relative}
-.node b{font-size:16px}.node span{font-size:14px;color:var(--dim)}
-.pipe{position:relative;width:2px;height:20px;background:var(--accent);margin:0 auto}
-.pipe:before{content:"";position:absolute;bottom:0;left:-4px;border:5px solid transparent;border-top:7px solid var(--accent);border-bottom:none}
-.pipe:after{content:"";width:6px;height:6px;position:absolute;top:0;left:-2px;border-radius:50%;background:var(--accent);animation:trace 1.5s infinite}
-@keyframes trace{to{transform:translateY(12px);opacity:.15}}
-@media(prefers-reduced-motion:reduce){.pipe:after{animation:none}}
-.dns{height:94px;display:grid;align-content:center;gap:7px;border-color:var(--accent)}
-.dns .strip{font-size:13px;color:var(--dim)}#rcode{color:var(--accent)}
-#query{font-size:clamp(13px,3.6vw,15px);min-height:2.64em;display:flex;align-items:center;word-break:normal;overflow-wrap:anywhere}
-#back{border:1px dashed #83aaa7;padding:7px 10px 10px;border-radius:12px}
-#back .strip{color:var(--dim);font-size:13px;margin:0 0 5px}
-#back .node{padding:6px 8px}.node code{color:var(--yes)}
-#back .pipe{height:15px}
+.url{display:block;text-align:center;padding:11px 0;font-size:clamp(12px,3.8vw,15px)}
+.node,.dns,#back{border:1.5px dashed #73958f;border-radius:12px;padding:5px 10px}
+svg{flex:none}.node b{margin-right:auto}.node span{color:var(--dim)}
+.pipe{position:relative;width:0;height:20px;border-left:2px solid var(--yes);margin-left:31px}
+.pipe:before{content:"";position:absolute;bottom:0;left:-6px;border:5px solid transparent;border-top:7px solid var(--yes);border-bottom:none}
+.dns{border-style:solid;border-color:#194b4d40;background:#fff9ed}
+.dns>div{flex:1;min-width:0}
+#lookup{font-weight:bold}#rcode,#outcome{color:var(--accent)}
+#query{font-size:clamp(12px,3.6vw,15px);min-height:2.64em;display:flex;align-items:center;word-break:normal;overflow-wrap:anywhere}
+#back .node{border:none;padding:0}#back .pipe{margin-left:20px;height:15px}
+.node code{color:var(--yes)}
+[data-direct] .dns{margin-left:31px;border:0;border-left:2px solid var(--yes);border-radius:0;background:none;padding-left:18px}
+[data-direct] .dns svg,[data-direct] .node + .pipe:before{display:none}
+[data-direct] .dns .strip{color:var(--dim)}
+@media(max-width:360px){[data-direct] .dns{margin-left:27px}}
 [data-state=miss]{--accent:var(--no)}
-[data-state=miss] #back{opacity:.72}
-[data-state=miss] #back .pipe,[data-state=miss] #back .pipe:before,[data-state=miss] #back .pipe:after{visibility:hidden}
-[data-state=miss] #via:before{border:none;background:var(--no);height:3px;width:14px;left:-6px}
-[data-state=miss] #via{height:15px;margin-bottom:5px}
-#outcome{color:var(--accent);text-align:center;font-weight:700;font-size:15px;margin:12px 0}
-.controls{gap:10px}.controls button{max-width:135px}.controls span{font-size:14px;color:var(--dim);text-align:center}
-@media(max-width:360px){.tabs button{padding:0 2px;font-size:13px}.tabs{gap:4px}.node b{font-size:14px}.node code{font-size:13px}.node,.dns{padding-inline:8px}#back{padding-inline:6px}#outcome{font-size:14px}.controls span{font-size:13px}}
-@media(min-height:620px){main{padding-block:28px}.dns{height:110px}.pipe{height:27px}}
+[data-state=miss] #back .pipe{visibility:hidden}
+[data-state=miss] #via{border-left:2px dashed #c34825}
+[data-state=miss] #via:before{content:"×";border:none;background:#c34825;color:white;border-radius:50%;width:16px;left:-9px;bottom:2px;text-align:center;font:bold 16px/16px Arial}
+#outcome{text-align:center;font-weight:700;font-size:15px;margin:12px 0}
+.controls button{max-width:135px}
+@media(max-width:360px){button,.mono,.node code,#outcome{font-size:13px}.node,.dns,#back{padding-inline:6px}.pipe{margin-left:27px}.tabs{gap:4px}.node{font-size:14px}}
+@media(max-width:290px){.node code,.strip,.mono,button{font-size:12px}.node{gap:3px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -50,15 +49,37 @@ code,.mono{font:14px/1.32 ui-monospace,Menlo,Consolas,monospace}
 <div class="tabs" role="group"><button>IP 요청</button><button>이름 요청</button><button>복구 후</button></div>
 <div aria-live="polite" aria-atomic="true">
 <code class="url" id="url"></code>
-<div class="node"><b>Pod · client</b><span class="mono">d03-front</span></div>
+<div class="node"><svg aria-hidden="true" viewBox="-40 -40 80 80" width="40" height="40"><g id="client" stroke="#193f48" stroke-linejoin="round" stroke-width="2.8">
+<rect x="-33" y="-25" width="66" height="46" rx="6" fill="#ffdb83"/>
+<rect x="-26" y="-18" width="52" height="32" rx="2" fill="#193f48" stroke="none"/>
+<path d="M-4 21v7m8-7v7m-17 1h26" stroke-linecap="round"/>
+<path d="M-15-9l8 7-8 7M-1 5h13" stroke="#ffdb83" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+</g></svg><b>Pod · client</b><span class="mono">d03-front</span></div>
 <div class="pipe"></div>
-<div class="dns"><div class="strip"><span id="lookup"></span><b class="mono" id="rcode"></b></div><code id="query"></code></div>
+<div class="dns"><svg aria-hidden="true" viewBox="-40 -40 80 80" width="40" height="40"><g id="dns" stroke="#194b4d" stroke-width="2.6">
+<circle r="28" fill="#c7e7de"/>
+<ellipse rx="12" ry="28" fill="none"/>
+<path d="M-28 0H28M-24-14H24M-24 14H24"/>
+<circle cx="20" cy="14" r="12" fill="#ffdb83"/>
+<path d="M29 23l9 9" stroke-linecap="round" stroke-width="6"/>
+</g></svg><div><div class="strip"><span id="lookup"></span><b class="mono" id="rcode"></b></div><code id="query"></code></div></div>
 <div class="pipe" id="via"></div>
 <div id="back">
 <div class="strip"><span class="mono">d03-back</span><span id="status"></span></div>
-<div class="node"><b>Service · api</b><code>10.96.112.70:80</code></div>
+<div class="node"><svg aria-hidden="true" viewBox="-40 -40 80 80" width="40" height="40"><g id="svc">
+<path fill="#194b4d" d="M-3-35Q0-36 3-35L26-24Q29-23 30-19L36 7Q36 10 34 12L18 32Q16 34 13 34H-13Q-16 34-18 32L-34 12Q-36 10-36 7L-30-19Q-29-23-26-24Z"/>
+<g fill="none" stroke="#fff9ed" stroke-width="3.2" stroke-linejoin="round">
+<path d="M0-9V1M-17 10V1H17V10M0 1V10"/>
+<circle cy="-15" r="6" fill="#ffdb83" stroke="#ffdb83"/>
+<rect x="-21" y="10" width="8" height="8" rx="1"/><rect x="-4" y="10" width="8" height="8" rx="1"/><rect x="13" y="10" width="8" height="8" rx="1"/>
+</g></g></svg><b>Service · api</b><code>10.96.112.70:80</code></div>
 <div class="pipe"></div>
-<div class="node"><b>Pod · api</b><code>10.244.0.8:8080</code></div>
+<div class="node"><svg aria-hidden="true" viewBox="-40 -40 80 80" width="40" height="40"><g id="pod" stroke="#194b4d" stroke-width="2.6" stroke-linejoin="round">
+<path d="M0-27 25-14V14L0 27-25 14V-14Z" fill="#c7e7de"/>
+<path d="M0 0 25-14V14L0 27Z" fill="#56aea4"/>
+<path d="M0 0-25-14V14L0 27Z" fill="#98d6c9"/>
+<path d="M-13-20 12-7V3" fill="none"/>
+</g></svg><b>Pod · api</b><code>10.244.0.8:8080</code></div>
 </div>
 <div id="outcome" class="mono"></div>
 </div>
@@ -88,9 +109,10 @@ function display(m,i) {
   const success = m===0 || (m===2 && last);
   const count = (i+1)+' / '+queries.length;
   document.body.dataset.state=success?'ok':'miss';
+  document.body.toggleAttribute('data-direct',m===0);
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===m)));
   get('url').textContent='GET http://'+host+'/health';
-  get('lookup').textContent=m ? 'DNS · '+count : 'DNS';
+  get('lookup').textContent=m ? 'CoreDNS · '+count : 'CoreDNS';
   get('rcode').textContent=m ? (success?'NOERROR':'NXDOMAIN') : tr('조회 생략','Skipped');
   const name = document.createElement('span');
   if (queries[i]) {

@@ -1,26 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 368" role="img" aria-labelledby="title desc">
-  <title id="title">web Service 연결 경로</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="454" viewBox="0 0 480 454" role="img">
+<title id="title">web Service 연결 경로</title>
   <desc id="desc">client의 요청은 web의 ClusterIP를 향한다. 두 웹 Pod는 준비 상태이며 전달 포트는 아직 확인 전이다.</desc>
-  <rect width="460" height="368" rx="16" fill="#102f35"/>
-  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#fff9ed">
-    <text x="20" y="30" text-anchor="start" font-family="monospace" fill="#9dd6cb" font-size="14">namespace / cka-d01</text>
-    <rect x="142" y="48" width="176" height="46" rx="23" fill="#ffedce"/>
-    <text x="230" y="77" fill="#183c3b" font-size="18" font-weight="bold">Pod · client</text>
-    <path d="M230 94V150" stroke="#ffbc90" stroke-width="2"/>
-    <path d="M225 144l5 8 5-8" fill="#ffbc90"/>
-    <text x="244" y="117" font-family="monospace" font-size="15" text-anchor="start">GET http://web/</text>
-    <text x="244" y="136" fill="#ffbc90" font-size="15" text-anchor="start">Connection refused</text>
-    <rect x="95" y="154" width="270" height="66" rx="10" fill="#21484c" stroke="#9dd6cb"/>
-    <text x="230" y="180" font-size="19" font-weight="bold">Service · web</text>
-    <text x="230" y="202" font-family="monospace" font-size="15" fill="#c2e9e0">10.96.225.131:80</text>
-    <path d="M230 220v27H119v30m111-30h111v30" stroke="#9dd6cb" stroke-dasharray="5 4" stroke-width="2" fill="none"/>
-    <path d="M114 272l5 8 5-8m212 0l5 8 5-8" fill="#9dd6cb"/>
-    <text x="230" y="268" fill="#ffbc90" font-size="16">Port ?</text>
-    <g fill="#21484c" stroke="#9dd6cb">
-      <rect x="20" y="282" width="198" height="67" rx="10"/>
-      <rect x="242" y="282" width="198" height="67" rx="10"/>
-    </g>
-    <g font-size="17" font-weight="bold"><text x="119" y="308">Nginx · Ready</text><text x="341" y="308">Nginx · Ready</text></g>
-    <g font-size="15" font-family="monospace" fill="#c2e9e0"><text x="119" y="331">10.244.0.5</text><text x="341" y="331">10.244.0.7</text></g>
-  </g>
+<style>
+text{font:600 19px Arial,sans-serif;fill:#193f48;text-anchor:middle}
+.ns{font:16px monospace;fill:#476867;text-anchor:start}
+.err{fill:#a33c21;font-size:18px}
+.ok{fill:#12675e;font-size:18px}
+.route,.fault{stroke:#28716c;stroke-width:2.7;stroke-linejoin:round;fill:none;marker-end:url(#arrow)}
+.fault{stroke:#c34825;stroke-dasharray:6 4;marker-end:none}
+.ip{font:18px monospace;fill:#365c5c}
+.left{text-anchor:start}
+</style>
+<defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#194b4d" opacity=".13"/></pattern>
+<marker id="arrow" orient="auto" markerWidth="5" markerHeight="5" refX="4.2" refY="2.5"><path d="M0 0 5 2.5 0 5Z" fill="#28716c"/></marker>
+<g id="client" stroke="#193f48" stroke-linejoin="round" stroke-width="2.8">
+<rect x="-33" y="-25" width="66" height="46" rx="6" fill="#ffdb83"/>
+<rect x="-26" y="-18" width="52" height="32" rx="2" fill="#193f48" stroke="none"/>
+<path d="M-4 21v7m8-7v7m-17 1h26" stroke-linecap="round"/>
+<path d="M-15-9l8 7-8 7M-1 5h13" stroke="#ffdb83" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+</g>
+<g id="svc">
+<path fill="#194b4d" d="M-3-35Q0-36 3-35L26-24Q29-23 30-19L36 7Q36 10 34 12L18 32Q16 34 13 34H-13Q-16 34-18 32L-34 12Q-36 10-36 7L-30-19Q-29-23-26-24Z"/>
+<g fill="none" stroke="#fff9ed" stroke-width="3.2" stroke-linejoin="round">
+<path d="M0-9V1M-17 10V1H17V10M0 1V10"/>
+<circle cy="-15" r="6" fill="#ffdb83" stroke="#ffdb83"/>
+<rect x="-21" y="10" width="8" height="8" rx="1"/><rect x="-4" y="10" width="8" height="8" rx="1"/><rect x="13" y="10" width="8" height="8" rx="1"/>
+</g></g>
+<g id="pod" stroke="#194b4d" stroke-width="2.6" stroke-linejoin="round">
+<path d="M0-27 25-14V14L0 27-25 14V-14Z" fill="#c7e7de"/>
+<path d="M0 0 25-14V14L0 27Z" fill="#56aea4"/>
+<path d="M0 0-25-14V14L0 27Z" fill="#98d6c9"/>
+<path d="M-13-20 12-7V3" fill="none"/>
+</g>
+<g id="fail"><circle r="13" fill="#c34825" stroke="#fff9ed" stroke-width="3"/><path d="M-4-4 4 4M-4 4 4-4" stroke="white" stroke-width="3" stroke-linecap="round"/></g></defs>
+
+<rect width="480" height="454" rx="20" fill="#fff9ed"/>
+<rect width="480" height="454" rx="20" fill="url(#grid)"/>
+<rect x="10" y="10" width="460" height="434" rx="13" fill="none" stroke="#73958f" stroke-dasharray="5 5" stroke-width="1.5"/><text x="24" y="34" class="ns">cka-d01</text>
+<use xlink:href="#client" transform="translate(98 79) scale(1)"/><text x="162" y="73" class="left">Pod · client</text><text x="162" y="99" class="ip left">GET http://web/</text><path class="route" d="M98 115V158"/><use xlink:href="#fail" transform="translate(144 136) scale(1)"/><text x="162" y="142" class="left err">Connection refused</text>
+<use xlink:href="#svc" transform="translate(98 201) scale(1)"/><text x="162" y="196" class="left">Service · web</text><text x="162" y="223" class="ip left">10.96.225.131:80</text>
+<path class="fault" d="M98 242V261H240V290M123 290H357M123 290V314M357 290V314"/><text x="260" y="267" class="left err">Port ?</text>
+<use xlink:href="#pod" transform="translate(123 347) scale(1)"/><text x="123" y="400" class="">Nginx · Ready</text><text x="123" y="425" class="ip">10.244.0.5</text>
+<use xlink:href="#pod" transform="translate(357 347) scale(1)"/><text x="357" y="400" class="">Nginx · Ready</text><text x="357" y="425" class="ip">10.244.0.7</text>
 </svg>
